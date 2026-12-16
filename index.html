@@ -77,24 +77,6 @@ section.wrap{margin-top:clamp(104px,11vw,176px)}
 .tl b{font:600 clamp(17px,1.3vw,20px) Poppins,sans-serif;color:var(--ink);letter-spacing:-.01em}
 .tl span{font-size:15px;color:var(--soft);white-space:nowrap}
 
-/* treatments */
-.treat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,24px)}
-.tc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#1a2235;color:#fff;text-align:left;border:0;cursor:pointer;isolation:isolate}
-.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
-.tc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,30,0) 35%,rgba(10,15,30,.85) 100%)}
-.tc:hover img{transform:scale(1.05)}
-.tc .in{padding:clamp(22px,2vw,32px)}
-.tc h3{color:#fff;font-size:clamp(24px,2vw,32px)}
-.tc p{margin-top:8px;font-size:16px;color:rgba(255,255,255,.85);max-width:36ch}
-.tc .watch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 16px 0 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:500;transition:background .25s,color .25s}
-.tc .watch i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
-.tc:hover .watch{background:#fff;color:var(--ink)}
-.tc.plain{background:linear-gradient(160deg,#e9eefc,#f4f7fc);color:var(--ink);cursor:default}
-.tc.plain::before{content:none}
-.tc.plain h3{color:var(--ink)}
-.tc.plain p{color:var(--body)}
-.tc.plain .note{margin-top:18px;font-size:14px;color:var(--soft)}
-
 /* cases */
 .cases{margin-top:clamp(104px,11vw,176px);padding:clamp(80px,9vw,136px) 0;background:var(--night);color:#a9b3c7}
 .cases h2{color:#fff}
@@ -112,6 +94,32 @@ section.wrap{margin-top:clamp(104px,11vw,176px)}
 .clip:hover .pl{transform:scale(1.1)}
 .clip b{display:block;margin-top:14px;color:#fff;font:500 16px/1.35 Inter,sans-serif}
 .clip span{font-size:14px;color:#7f8aa1}
+
+/* professions */
+.pros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);margin-top:clamp(40px,4vw,64px)}
+.pro{display:flex;flex-direction:column;border-radius:32px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .45s var(--ease),transform .45s var(--ease)}
+.pro:hover{transform:translateY(-4px);box-shadow:0 0 0 1px transparent,0 36px 70px -36px rgba(30,50,110,.35)}
+.vis{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.vis.a{background:radial-gradient(circle at 50% 55%,#fff 0 18%,transparent 18.2%),radial-gradient(circle at 50% 55%,#dfe7fb 0 30%,transparent 30.2%),radial-gradient(circle at 50% 55%,#eaf0fd 0 44%,transparent 44.2%),#f3f6fd}
+.vis.b{background:radial-gradient(circle at 50% 55%,#fff 0 18%,transparent 18.2%),radial-gradient(circle at 50% 55%,#d8eedd 0 30%,transparent 30.2%),radial-gradient(circle at 50% 55%,#e7f5ea 0 44%,transparent 44.2%),#f2f9f3}
+.vis .big{position:relative;top:5%;color:var(--blue);transition:transform .8s var(--ease)}
+.vis.b .big{color:var(--green)}
+.pro:hover .vis .big{transform:scale(1.08) rotate(-4deg)}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1s var(--ease)}
+.pro:hover .vis img{transform:scale(1.04)}
+button.vis{border:0;cursor:pointer;width:100%;background:#111;padding:0}
+button.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6))}
+button.vis .play{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;transition:transform .4s var(--ease)}
+button.vis:hover .play{transform:scale(1.08)}
+button.vis .cap{position:absolute;left:20px;bottom:16px;z-index:1;color:#fff;font-size:14px;font-weight:500}
+button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.pro .txt{padding:clamp(24px,2.4vw,36px)}
+.pro h3{font-size:clamp(24px,2vw,32px)}
+.pro p{margin-top:10px;font-size:clamp(15px,1.1vw,17px);max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{padding:7px 14px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:14px}
+.pro .when{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--body)}
+.pro .when svg{flex:none;margin-top:3px;color:var(--green)}
 
 /* visit */
 .visit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,120px);align-items:end}
@@ -153,18 +161,15 @@ dialog[open] .box{animation:pop .45s var(--ease)}
 
 @media (max-width:1100px){
   .links{display:none}
-  .treat{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .hero,.about,.visit{grid-template-columns:1fr}
+  .hero,.about,.visit,.pros{grid-template-columns:1fr}
   .portrait{justify-self:start;max-width:520px}
 }
 @media (max-width:620px){
   body{font-size:16px}
   .nav .btn{display:none}
   .hero .cta .btn{flex:1;justify-content:center}
-  .treat{grid-template-columns:1fr}
-  .tc{aspect-ratio:4/4.4}
   .arrows{display:none}
   .clip{flex-basis:62%}
   .place{grid-template-columns:auto minmax(0,1fr)}
@@ -181,7 +186,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mono">JK</span><span><b>Dr. Javed Khatri</b><small>Equine vet &amp; surgeon</small></span></a>
-    <nav class="links"><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#cases">Cases</a><a href="#visit">Visit</a></nav>
+    <nav class="links"><a href="#about">About</a><a href="#services">What he does</a><a href="#cases">Cases</a><a href="#visit">Visit</a></nav>
     <a class="btn btn-p" href="#visit">Visit the hospital</a>
   </div>
 </header>
@@ -191,9 +196,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}
     <div class="wrap hero">
       <div>
         <h1 class="in-up">Expert vet care for <em>horses</em> in Ahmedabad</h1>
-        <p class="sub in-up" style="animation-delay:.08s">Dr. Javed Khatri is a veterinary surgeon who treats only horses. Wounds, eye problems, teeth, surgery and recovery, at his own indoor equine hospital.</p>
+        <p class="sub in-up" style="animation-delay:.08s">Dr. Javed Khatri is a veterinary surgeon who treats only horses. From check-ups and dental care to surgery and recovery at his own indoor equine hospital.</p>
         <div class="cta in-up" style="animation-delay:.16s">
-          <a class="btn btn-p" href="#treatments">What he treats
+          <a class="btn btn-p" href="#services">What he treats
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
           <a class="btn btn-o" href="#cases">Watch real cases</a>
         </div>
@@ -222,25 +227,34 @@ dialog[open] .box{animation:pop .45s var(--ease)}
     </div>
   </section>
 
-  <!-- TREATMENTS -->
-  <section class="wrap" id="treatments">
-    <div class="head rv">
-      <div><h2 class="h2">What he treats</h2><p class="sub">Photos are from his own cases. Tap one to watch the video.</p></div>
-    </div>
-    <div class="treat">
-      <button class="tc rv" data-v="gll9kTzu6OU"><img src="img/dental.jpg" alt="A horse having its teeth examined" loading="lazy"><div class="in"><h3>Dental care</h3><p>Dental checks and rasping. A horse's teeth keep growing all its life.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
-      <button class="tc rv" data-v="jl3l8CCW-u4"><img src="img/eye.jpg" alt="Close-up of a horse's cloudy eye" loading="lazy" style="object-position:50% 45%"><div class="in"><h3>Eye problems</h3><p>Cloudy eyes, eye worm and injuries to one of the most sensitive organs.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
-      <button class="tc rv" data-v="QUmoLoiEQKo"><img src="img/proud-flesh-rope.jpg" alt="A horse's leg with proud flesh from a rope injury" loading="lazy" style="object-position:50% 40%"><div class="in"><h3>Wounds and proud flesh</h3><p>Rope injuries, wounds that won't heal and proud flesh, treated until closed.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
-      <button class="tc rv" data-v="yZLJKN4ofIs"><img src="img/face-after.jpg" alt="A horse's face after an injury was repaired" loading="lazy" style="object-position:50% 40%"><div class="in"><h3>Surgery and injuries</h3><p>Repairing accidental injuries, aiming for recovery without heavy scarring.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
-      <button class="tc rv" data-v="RKrl28PBF_I"><img src="img/stable-exam.jpg" alt="Dr. Khatri examining a horse in a stable" loading="lazy" style="object-position:50% 35%"><div class="in"><h3>Indoor hospital</h3><p>Horses stay at his own indoor hospital for treatment and recovery.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
-      <div class="tc plain rv"><div class="in"><h3>Equine acupuncture</h3><p>Dr. Khatri is trained in acupuncture for horses, used alongside regular treatment to support comfort and recovery.</p><p class="note">Ask about it when you bring your horse in.</p></div></div>
+  <!-- SERVICES -->
+  <section class="wrap" id="services">
+    <h2 class="h2 rv">What he does for horses</h2>
+    <p class="sub rv">Four kinds of care, all from one equine vet.</p>
+    <div class="pros">
+      <article class="pro rv">
+        <div class="vis a"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 41 27 21"/><path d="M27 21c5-6 11-10 15-9-1 5-6 10-12 12z"/><path d="M8 13c2.5 2.5 5-2.5 7.5 0s5-2.5 7.5 0"/></svg></span></div>
+        <div class="txt"><h3>Equine surgery</h3><p>His specialisation. He operates himself and follows the horse through recovery.</p><div class="tags"><span>Wounds &amp; cuts</span><span>Proud flesh &amp; growths</span><span>Emergency procedures</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in for a deep wound, a wound that won’t heal, or a lump.</span></div></div>
+      </article>
+      <article class="pro rv">
+        <div class="vis b"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14v28M24 10v32M33 14v28"/><circle cx="15" cy="11" r="2.6"/><circle cx="24" cy="7" r="2.6"/><circle cx="33" cy="11" r="2.6"/></svg></span></div>
+        <div class="txt"><h3>Equine acupuncture</h3><p>Used alongside regular treatment to support comfort and recovery.</p><div class="tags"><span>Back &amp; muscle soreness</span><span>Stiffness</span><span>Recovery support</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in if it seems stiff, sore or slow to recover.</span></div></div>
+      </article>
+      <article class="pro rv">
+        <div class="vis a"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22 24 8l19 14"/><path d="M10 19v23h28V19"/><path d="M19 42V31h10v11"/><path d="M24 14v8M20 18h8"/></svg></span></div>
+        <div class="txt"><h3>Indoor horse hospital</h3><p>His own private hospital, where horses stay for treatment and recovery.</p><div class="tags"><span>Indoor stabling</span><span>Daily treatment</span><span>Post-surgery rest</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>For horses that need care every day or close watching.</span></div></div>
+      </article>
+      <article class="pro rv">
+        <div class="vis b"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6v10a8 8 0 0 0 16 0V6"/><path d="M19 24v6a10 10 0 0 0 20 0v-5"/><circle cx="39" cy="21" r="4"/></svg></span></div>
+        <div class="txt"><h3>Clinic visits</h3><p>Examinations and advice for everyday problems, without a hospital stay.</p><div class="tags"><span>Check-ups</span><span>Diagnosis</span><span>Preventive care</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in if it is off its feed, lame or due a check.</span></div></div>
+      </article>
     </div>
   </section>
 
   <!-- CASES -->
   <div class="cases" id="cases">
     <div class="wrap head rv">
-      <div><h2 class="h2">Cases from the hospital</h2><p class="sub">Short videos Dr. Khatri posts on YouTube. Some show open wounds.</p></div>
+      <div><h2 class="h2">Cases from the hospital</h2><p class="sub">Short videos Dr. Khatri posts on YouTube.</p></div>
       <div class="arrows"><button type="button" aria-label="Previous" data-dir="-1"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
     </div>
     <div class="rail" id="rail"></div>
@@ -294,13 +308,7 @@ const clips = [
   ['Psgb-TYvz4o','rasping','Dental rasping','Teeth grow all their life'],
   ['jl3l8CCW-u4','eye','Equine eye','A sensitive organ'],
   ['uGxoqTE5r_A','eye-worm','Eye worm','Very common in horses'],
-  ['RKrl28PBF_I','stable-exam','Eye worm examination','At the hospital'],
-  ['QUmoLoiEQKo','proud-flesh-rope','Proud flesh from a rope','Wound care'],
-  ['Odkuygr7EYg','proud-flesh-leg','Proud flesh on a lower leg','Wound care'],
-  ['xDT0Qnje2lQ','proud-flesh','Proud flesh injury','Wound care'],
-  ['d2ff83wpnp4','wound-healing','Wound healing','Before and after'],
-  ['yZLJKN4ofIs','face-after','Recovery without scarring','Injury repair'],
-  ['CIZp_E8epME','injury','Accidental injury','Injury repair']
+  ['RKrl28PBF_I','stable-exam','Eye worm examination','At the hospital']
 ];
 const rail = document.getElementById('rail');
 rail.innerHTML = clips.map(([id,img,t,s]) => `<button class="clip" type="button" data-v="${id}"><div class="th"><img src="img/${img}.jpg" alt="" loading="lazy"><span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></div><b>${t}</b><span>${s}</span></button>`).join('');
