@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Javed Khatri — Horse Vet &amp; Equine Surgeon in Ahmedabad</title>
-<meta name="description" content="Dr. Javed Khatri, M.V.Sc (Surgery), is a veterinary surgeon who treats only horses: equine surgery, equine acupuncture, a private indoor equine hospital and a clinic in Ahmedabad.">
+<meta name="description" content="Dr. Javed Khatri, M.V.Sc (Surgery), treats only horses: wounds and proud flesh, eye problems, dental care, surgery and acupuncture, at his own indoor equine hospital in Ahmedabad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#121a2f; --body:#4d5872; --soft:#8a94aa; --line:#e6eaf2;
-  --tint:#f4f7fc; --blue:#3a5ce0; --blue-d:#2c49bd; --sky:#e7edfd; --mint:#e5f4e8; --green:#2f7a3f;
+  --tint:#f4f7fc; --blue:#3a5ce0; --blue-d:#2c49bd; --sky:#e7edfd;
+  --night:#0e1526;
   --ease:cubic-bezier(.22,1,.36,1);
   --gut:clamp(20px,4vw,64px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
-body{font:400 16px/1.65 Inter,system-ui,sans-serif;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.65 Inter,system-ui,sans-serif;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-svg{display:block}
-h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;color:var(--ink);font-weight:600;letter-spacing:-.025em;line-height:1.1}
-.wrap{max-width:1760px;margin:0 auto;padding:0 var(--gut)}
-section.wrap{margin-top:clamp(96px,11vw,168px)}
-.h2{font-size:clamp(32px,3.4vw,56px)}
-.sub{margin-top:16px;font-size:clamp(16px,1.2vw,19px);max-width:54ch}
+button{font:inherit;color:inherit}
+img,svg{display:block}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;color:var(--ink);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.wrap{max-width:1640px;margin:0 auto;padding:0 var(--gut)}
+section.wrap{margin-top:clamp(104px,11vw,176px)}
+.h2{font-size:clamp(34px,3.6vw,60px)}
+.sub{margin-top:16px;font-size:clamp(17px,1.25vw,20px);max-width:52ch}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(36px,3.5vw,56px)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:500 15px Inter,sans-serif;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s,transform .18s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font:500 16px Inter,sans-serif;white-space:nowrap;border:0;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .18s var(--ease)}
 .btn:active{transform:scale(.97)}
 .btn-p{background:var(--blue);color:#fff;box-shadow:0 12px 26px -14px rgba(58,92,224,.9)}
 .btn-p:hover{background:var(--blue-d)}
@@ -38,7 +41,7 @@ section.wrap{margin-top:clamp(96px,11vw,168px)}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s}
-.nav.scrolled{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.scrolled{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand .mono{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 15px Poppins,sans-serif}
@@ -47,93 +50,99 @@ section.wrap{margin-top:clamp(96px,11vw,168px)}
 .links{display:flex;gap:4px;font-size:15px}
 .links a{padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
 .links a:hover{background:var(--tint);color:var(--ink)}
-.nav .btn{height:44px;padding:0 20px}
+.nav .btn{height:44px;padding:0 20px;font-size:15px}
 
 /* hero */
 .band{background:radial-gradient(60% 70% at 78% 42%,#e2e9fc 0%,rgba(226,233,252,0) 70%),radial-gradient(45% 55% at 8% 20%,#eaf6ec 0%,rgba(234,246,236,0) 70%),linear-gradient(180deg,#f7f9fc 0%,#fff 100%)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,96px);align-items:center;padding-top:clamp(112px,13vh,148px);padding-bottom:clamp(40px,6vh,72px)}
-.hero h1{font-size:clamp(40px,4.9vw,92px)}
+.hero h1{font-size:clamp(42px,4.9vw,92px)}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero .sub{margin-top:24px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-.portrait{justify-self:end;width:100%;max-width:600px;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(30,50,110,.5)}
+.portrait{justify-self:end;width:100%;max-width:580px;aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(30,50,110,.5)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 
-/* story */
-.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,120px)}
-.story h2{font-size:clamp(28px,2.6vw,40px)}
-.story .text p{font-size:clamp(18px,1.5vw,24px);line-height:1.55;color:var(--ink)}
-.story .text p + p{margin-top:20px;color:var(--body);font-size:clamp(16px,1.2vw,19px)}
-.story em{font-style:normal;color:var(--blue)}
+/* about + training */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(48px,7vw,140px);align-items:start}
+.about .copy p{margin-top:20px;font-size:clamp(17px,1.3vw,20px);max-width:56ch}
+.about .copy p:first-of-type{color:var(--ink);font-size:clamp(20px,1.7vw,26px);line-height:1.5}
+.about .copy em{font-style:normal;color:var(--blue)}
+.training h3{font-size:15px;font-weight:600;color:var(--soft);letter-spacing:0;font-family:Inter,sans-serif;margin-bottom:8px}
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0 18px 32px;border-bottom:1px solid var(--line)}
+.tl li::before{content:"";position:absolute;left:0;top:26px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
+.tl li:last-child{border-bottom:0}
+.tl li:last-child::before{background:var(--blue);box-shadow:0 0 0 5px var(--sky)}
+.tl b{font:600 clamp(17px,1.3vw,20px) Poppins,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.tl span{font-size:15px;color:var(--soft);white-space:nowrap}
 
-/* journey */
-.path{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(40px,4vw,64px)}
-.path::before{content:"";position:absolute;left:8%;right:8%;top:58px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
-.path .fill{position:absolute;left:8%;right:8%;top:58px;height:2px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform 2s var(--ease)}
-.path.on .fill{transform:scaleX(1)}
-.step{position:relative;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s var(--ease)}
-.path.on .step{opacity:1;transform:none}
-.step .ico{position:relative;z-index:1;width:116px;height:116px;margin:0 auto;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -24px rgba(30,50,110,.35);display:grid;place-items:center;color:var(--blue);transition:transform .5s var(--ease),background .3s,color .3s}
-.step:hover .ico{transform:translateY(-6px)}
-.step.now .ico{background:var(--blue);color:#fff;box-shadow:0 0 0 8px var(--sky),0 20px 40px -20px rgba(58,92,224,.7)}
-.step .where{display:inline-block;margin-top:22px;padding:4px 12px;border-radius:999px;background:var(--tint);font-size:13px;font-weight:500;color:var(--blue)}
-.step h3{font-size:clamp(17px,1.2vw,20px);margin-top:10px}
+/* treatments */
+.treat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,24px)}
+.tc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#1a2235;color:#fff;text-align:left;border:0;cursor:pointer;isolation:isolate}
+.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.tc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,30,0) 35%,rgba(10,15,30,.85) 100%)}
+.tc:hover img{transform:scale(1.05)}
+.tc .in{padding:clamp(22px,2vw,32px)}
+.tc h3{color:#fff;font-size:clamp(24px,2vw,32px)}
+.tc p{margin-top:8px;font-size:16px;color:rgba(255,255,255,.85);max-width:36ch}
+.tc .watch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 16px 0 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.tc .watch i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.tc:hover .watch{background:#fff;color:var(--ink)}
+.tc.plain{background:linear-gradient(160deg,#e9eefc,#f4f7fc);color:var(--ink);cursor:default}
+.tc.plain::before{content:none}
+.tc.plain h3{color:var(--ink)}
+.tc.plain p{color:var(--body)}
+.tc.plain .note{margin-top:18px;font-size:14px;color:var(--soft)}
 
-/* professions */
-.pros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);margin-top:clamp(40px,4vw,64px)}
-.pro{display:flex;flex-direction:column;border-radius:32px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .45s var(--ease),transform .45s var(--ease)}
-.pro:hover{transform:translateY(-4px);box-shadow:0 0 0 1px transparent,0 36px 70px -36px rgba(30,50,110,.35)}
-.vis{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
-.vis.a{background:radial-gradient(circle at 50% 55%,#fff 0 18%,transparent 18.2%),radial-gradient(circle at 50% 55%,#dfe7fb 0 30%,transparent 30.2%),radial-gradient(circle at 50% 55%,#eaf0fd 0 44%,transparent 44.2%),#f3f6fd}
-.vis.b{background:radial-gradient(circle at 50% 55%,#fff 0 18%,transparent 18.2%),radial-gradient(circle at 50% 55%,#d8eedd 0 30%,transparent 30.2%),radial-gradient(circle at 50% 55%,#e7f5ea 0 44%,transparent 44.2%),#f2f9f3}
-.vis .big{position:relative;top:5%;color:var(--blue);transition:transform .8s var(--ease)}
-.vis.b .big{color:var(--green)}
-.pro:hover .vis .big{transform:scale(1.08) rotate(-4deg)}
-.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1s var(--ease)}
-.pro:hover .vis img{transform:scale(1.04)}
-button.vis{border:0;cursor:pointer;width:100%;background:#111;padding:0}
-button.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6))}
-button.vis .play{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;transition:transform .4s var(--ease)}
-button.vis:hover .play{transform:scale(1.08)}
-button.vis .cap{position:absolute;left:20px;bottom:16px;z-index:1;color:#fff;font-size:14px;font-weight:500}
-button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
-.pro .txt{padding:clamp(24px,2.4vw,36px)}
-.pro h3{font-size:clamp(24px,2vw,32px)}
-.pro p{margin-top:10px;font-size:clamp(15px,1.1vw,17px);max-width:46ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{padding:7px 14px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:14px}
-.pro .when{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--body)}
-.pro .when svg{flex:none;margin-top:3px;color:var(--green)}
+/* cases */
+.cases{margin-top:clamp(104px,11vw,176px);padding:clamp(80px,9vw,136px) 0;background:var(--night);color:#a9b3c7}
+.cases h2{color:#fff}
+.cases .sub{color:#a9b3c7}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.arrows button:hover{background:rgba(255,255,255,.18)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px var(--gut) 8px;scroll-padding-left:var(--gut);scrollbar-width:none;max-width:1640px;margin:0 auto}
+.rail::-webkit-scrollbar{display:none}
+.clip{flex:0 0 clamp(220px,17vw,290px);scroll-snap-align:start;border:0;background:none;cursor:pointer;text-align:left}
+.clip .th{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1a2235}
+.clip img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .3s}
+.clip:hover img{transform:scale(1.05)}
+.clip .pl{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.clip:hover .pl{transform:scale(1.1)}
+.clip b{display:block;margin-top:14px;color:#fff;font:500 16px/1.35 Inter,sans-serif}
+.clip span{font-size:14px;color:#7f8aa1}
 
 /* visit */
-.visit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,120px);align-items:end}
+.visit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,120px);align-items:end}
 .places{border-top:1px solid var(--line)}
 .place{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(24px,2.6vw,36px) 0;border-bottom:1px solid var(--line)}
-.place .pin{width:52px;height:52px;border-radius:16px;background:var(--tint);display:grid;place-items:center;color:var(--blue);transition:background .3s,color .3s}
-.place h3{font-size:clamp(20px,1.7vw,28px)}
-.place span{font-size:15px}
+.place .pin{width:54px;height:54px;border-radius:16px;background:var(--tint);display:grid;place-items:center;color:var(--blue);transition:background .3s,color .3s}
+.place h3{font-size:clamp(21px,1.8vw,28px)}
+.place span{font-size:16px}
 .place .go{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--ink);transition:color .25s}
 .place .go svg{transition:transform .35s var(--ease)}
 .place:hover .pin{background:var(--blue);color:#fff}
 .place:hover .go{color:var(--blue)}
 .place:hover .go svg{transform:translate(3px,-3px)}
 
-/* follow */
-.follow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(32px,3vw,48px)}
-.ch{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:200px;padding:26px;border-radius:24px;color:#fff;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.ch:hover{transform:translateY(-4px);box-shadow:0 26px 50px -26px rgba(20,30,70,.5)}
-.ch b{display:block;font:600 20px Poppins,sans-serif}
-.ch span{font-size:14.5px;opacity:.88}
-.ch .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.ch .row svg{transition:transform .35s var(--ease)}
-.ch:hover .row svg{transform:translate(3px,-3px)}
-.ch.ig{background:radial-gradient(circle at 15% 120%,#fdc15b 0,#f56040 28%,#d62976 52%,#962fbf 74%,#4f5bd5 100%)}
-.ch.yt{background:#e62117}
-.ch.wa{background:linear-gradient(160deg,#2bd46b,#128c7e)}
-.ch.li{background:#0a66c2}
+/* footer */
+footer{margin-top:clamp(104px,11vw,176px);border-top:1px solid var(--line);padding:40px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .meta{font-size:15px;color:var(--soft)}
+footer .meta b{display:block;color:var(--ink);font:600 18px Poppins,sans-serif;margin-bottom:4px}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:500;color:var(--ink);transition:background .25s,color .25s,box-shadow .25s}
+.social a:hover{background:var(--ink);color:#fff;box-shadow:none}
 
-.close{margin-top:clamp(96px,11vw,168px);padding:clamp(72px,9vw,128px) 0 40px;background:linear-gradient(180deg,#fff 0%,#eef3fc 100%)}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(64px,7vw,104px);padding-top:28px;border-top:1px solid rgba(18,26,47,.08);font-size:14px;color:var(--soft)}
+/* video player */
+dialog{margin:auto;border:0;padding:0;background:transparent;max-width:min(420px,92vw);width:100%;overflow:visible}
+dialog::backdrop{background:rgba(8,12,24,.82);backdrop-filter:blur(6px)}
+dialog .box{position:relative;aspect-ratio:9/16;max-height:86vh;margin:0 auto;border-radius:22px;overflow:hidden;background:#000}
+dialog iframe{width:100%;height:100%;border:0}
+dialog .x{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+dialog[open] .box{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
 
 /* motion */
 .in-up{opacity:0;transform:translateY(18px);animation:up .9s var(--ease) forwards}
@@ -144,28 +153,26 @@ button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-in
 
 @media (max-width:1100px){
   .links{display:none}
-  .path{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
-  .path::before,.path .fill{display:none}
-  .follow{grid-template-columns:1fr 1fr}
+  .treat{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .hero,.story,.visit,.pros{grid-template-columns:1fr}
-  .hero{gap:40px}
+  .hero,.about,.visit{grid-template-columns:1fr}
   .portrait{justify-self:start;max-width:520px}
 }
-@media (max-width:560px){
+@media (max-width:620px){
+  body{font-size:16px}
   .nav .btn{display:none}
   .hero .cta .btn{flex:1;justify-content:center}
-  .follow{grid-template-columns:1fr}
-  .path{grid-template-columns:1fr 1fr;gap:36px 12px}
-  .step .ico{width:92px;height:92px}
-  .ch{min-height:150px}
+  .treat{grid-template-columns:1fr}
+  .tc{aspect-ratio:4/4.4}
+  .arrows{display:none}
+  .clip{flex-basis:62%}
   .place{grid-template-columns:auto minmax(0,1fr)}
   .place .go{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .in-up,.portrait,.rv,.step{opacity:1;transform:none}
+  .in-up,.portrait,.rv{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -174,8 +181,8 @@ button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-in
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mono">JK</span><span><b>Dr. Javed Khatri</b><small>Equine vet &amp; surgeon</small></span></a>
-    <nav class="links"><a href="#about">About</a><a href="#journey">Journey</a><a href="#services">What he does</a><a href="#visit">Visit</a></nav>
-    <a class="btn btn-p" href="#visit">Get in touch</a>
+    <nav class="links"><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#cases">Cases</a><a href="#visit">Visit</a></nav>
+    <a class="btn btn-p" href="#visit">Visit the hospital</a>
   </div>
 </header>
 
@@ -184,64 +191,60 @@ button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-in
     <div class="wrap hero">
       <div>
         <h1 class="in-up">Expert vet care for <em>horses</em> in Ahmedabad</h1>
-        <p class="sub in-up" style="animation-delay:.08s">Dr. Javed Khatri is a veterinary surgeon who treats only horses. When a horse is injured, unwell or needs an operation, he examines it, treats it, and can admit it to his own indoor equine hospital.</p>
+        <p class="sub in-up" style="animation-delay:.08s">Dr. Javed Khatri is a veterinary surgeon who treats only horses. Wounds, eye problems, teeth, surgery and recovery, at his own indoor equine hospital.</p>
         <div class="cta in-up" style="animation-delay:.16s">
-          <a class="btn btn-p" href="#services">What he treats
+          <a class="btn btn-p" href="#treatments">What he treats
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          <a class="btn btn-o" href="#visit">Find the hospital</a>
+          <a class="btn btn-o" href="#cases">Watch real cases</a>
         </div>
       </div>
       <div class="portrait"><img src="portrait.jpg" alt="Dr. Javed Khatri" width="387" height="395"></div>
     </div>
   </div>
 
-  <!-- ABOUT -->
-  <section class="wrap story" id="about">
-    <h2 class="rv">About Dr. Khatri</h2>
-    <div class="text rv">
+  <!-- ABOUT + TRAINING -->
+  <section class="wrap about" id="about">
+    <div class="copy rv">
+      <h2 class="h2">About Dr. Khatri</h2>
       <p>From his first day as a vet, Dr. Khatri chose to work with one animal. Horses are still his only patients, and he has built a <em>hospital in Ahmedabad</em> just for them.</p>
-      <p>He is from Ahmedabad and trained at the veterinary college in Anand, where he went on to specialise in surgery. Further study in Kerala and in equine acupuncture followed. Today he runs his own indoor equine hospital and a clinic in the city he grew up in.</p>
+      <p>He grew up in Ahmedabad and trained at the veterinary college in Anand, where he went on to specialise in surgery. He added a post-graduate certificate from Kerala and training in equine acupuncture, then opened his own indoor hospital and clinic back home.</p>
+    </div>
+    <div class="training rv">
+      <h3>Training and practice</h3>
+      <ol class="tl">
+        <li><b>Veterinary degree</b><span>Anand</span></li>
+        <li><b>M.V.Sc, Surgery</b><span>Anand</span></li>
+        <li><b>PGCVH</b><span>Kerala</span></li>
+        <li><b>Equine acupuncture</b><span>Training</span></li>
+        <li><b>Equine practice, start to now</b><span>Ahmedabad</span></li>
+        <li><b>Own indoor equine hospital</b><span>Ahmedabad</span></li>
+      </ol>
     </div>
   </section>
 
-  <!-- JOURNEY -->
-  <section class="wrap" id="journey">
-    <h2 class="h2 rv">The road to his own hospital</h2>
-    <p class="sub rv">Six steps, from a student in Anand to a hospital of his own.</p>
-    <div class="path" id="track">
-      <span class="fill"></span>
-      <div class="step" style="transition-delay:0.10s"><div class="ico"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 42h40"/><path d="M8 42V24h8v18"/><path d="M16 42V12h10v30"/><path d="M26 42V26h7v16"/><path d="M33 42V18h7v24"/><path d="M20 18h2M20 24h2M20 30h2M11 30h2M36 25h1M36 31h1"/></svg></div><span class="where">Ahmedabad</span><h3>Grew up in the city</h3></div>
-      <div class="step" style="transition-delay:0.32s"><div class="ico"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v9c6 5 18 5 24 0v-9"/><path d="M44 18v11"/></svg></div><span class="where">Anand</span><h3>Veterinary degree</h3></div>
-      <div class="step" style="transition-delay:0.54s"><div class="ico"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 41 27 21"/><path d="M27 21c5-6 11-10 15-9-1 5-6 10-12 12z"/><path d="M8 13c2.5 2.5 5-2.5 7.5 0s5-2.5 7.5 0"/></svg></div><span class="where">Anand</span><h3>M.V.Sc in Surgery</h3></div>
-      <div class="step" style="transition-delay:0.76s"><div class="ico"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="34" height="26" rx="3"/><path d="M13 15h22M13 21h14"/><circle cx="33" cy="33" r="5"/><path d="M30 37.5 29 44l4-2 4 2-1-6.5"/></svg></div><span class="where">Kerala</span><h3>PGCVH certificate</h3></div>
-      <div class="step" style="transition-delay:0.98s"><div class="ico"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14v28M24 10v32M33 14v28"/><circle cx="15" cy="11" r="2.6"/><circle cx="24" cy="7" r="2.6"/><circle cx="33" cy="11" r="2.6"/></svg></div><span class="where">Equine</span><h3>Acupuncture training</h3></div>
-      <div class="step now" style="transition-delay:1.20s"><div class="ico"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22 24 8l19 14"/><path d="M10 19v23h28V19"/><path d="M19 42V31h10v11"/><path d="M24 14v8M20 18h8"/></svg></div><span class="where">Ahmedabad</span><h3>His own horse hospital</h3></div>
+  <!-- TREATMENTS -->
+  <section class="wrap" id="treatments">
+    <div class="head rv">
+      <div><h2 class="h2">What he treats</h2><p class="sub">Photos are from his own cases. Tap one to watch the video.</p></div>
+    </div>
+    <div class="treat">
+      <button class="tc rv" data-v="gll9kTzu6OU"><img src="img/dental.jpg" alt="A horse having its teeth examined" loading="lazy"><div class="in"><h3>Dental care</h3><p>Dental checks and rasping. A horse's teeth keep growing all its life.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
+      <button class="tc rv" data-v="jl3l8CCW-u4"><img src="img/eye.jpg" alt="Close-up of a horse's cloudy eye" loading="lazy" style="object-position:50% 45%"><div class="in"><h3>Eye problems</h3><p>Cloudy eyes, eye worm and injuries to one of the most sensitive organs.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
+      <button class="tc rv" data-v="QUmoLoiEQKo"><img src="img/proud-flesh-rope.jpg" alt="A horse's leg with proud flesh from a rope injury" loading="lazy" style="object-position:50% 40%"><div class="in"><h3>Wounds and proud flesh</h3><p>Rope injuries, wounds that won't heal and proud flesh, treated until closed.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
+      <button class="tc rv" data-v="yZLJKN4ofIs"><img src="img/face-after.jpg" alt="A horse's face after an injury was repaired" loading="lazy" style="object-position:50% 40%"><div class="in"><h3>Surgery and injuries</h3><p>Repairing accidental injuries, aiming for recovery without heavy scarring.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
+      <button class="tc rv" data-v="RKrl28PBF_I"><img src="img/stable-exam.jpg" alt="Dr. Khatri examining a horse in a stable" loading="lazy" style="object-position:50% 35%"><div class="in"><h3>Indoor hospital</h3><p>Horses stay at his own indoor hospital for treatment and recovery.</p><span class="watch"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch case</span></div></button>
+      <div class="tc plain rv"><div class="in"><h3>Equine acupuncture</h3><p>Dr. Khatri is trained in acupuncture for horses, used alongside regular treatment to support comfort and recovery.</p><p class="note">Ask about it when you bring your horse in.</p></div></div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="wrap" id="services">
-    <h2 class="h2 rv">What he does for horses</h2>
-    <p class="sub rv">Four kinds of care, all from one equine vet.</p>
-    <div class="pros">
-      <article class="pro rv">
-        <button class="vis" id="case" type="button" data-id="Odkuygr7EYg" aria-label="Play case video: proud flesh in a horse"><img src="yt-short.jpg" alt="A horse's lower leg with proud flesh above the hoof"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="cap">Real case: proud flesh on a lower leg</span></button>
-        <div class="txt"><h3>Equine surgery</h3><p>His specialisation. He operates himself and follows the horse through recovery.</p><div class="tags"><span>Wounds &amp; cuts</span><span>Proud flesh &amp; growths</span><span>Emergency procedures</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in for a deep wound, a wound that won’t heal, or a lump.</span></div></div>
-      </article>
-      <article class="pro rv">
-        <div class="vis b"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14v28M24 10v32M33 14v28"/><circle cx="15" cy="11" r="2.6"/><circle cx="24" cy="7" r="2.6"/><circle cx="33" cy="11" r="2.6"/></svg></span></div>
-        <div class="txt"><h3>Equine acupuncture</h3><p>Used alongside regular treatment to support comfort and recovery.</p><div class="tags"><span>Back &amp; muscle soreness</span><span>Stiffness</span><span>Recovery support</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in if it seems stiff, sore or slow to recover.</span></div></div>
-      </article>
-      <article class="pro rv">
-        <div class="vis a"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22 24 8l19 14"/><path d="M10 19v23h28V19"/><path d="M19 42V31h10v11"/><path d="M24 14v8M20 18h8"/></svg></span></div>
-        <div class="txt"><h3>Indoor horse hospital</h3><p>His own private hospital, where horses stay for treatment and recovery.</p><div class="tags"><span>Indoor stabling</span><span>Daily treatment</span><span>Post-surgery rest</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>For horses that need care every day or close watching.</span></div></div>
-      </article>
-      <article class="pro rv">
-        <div class="vis b"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6v10a8 8 0 0 0 16 0V6"/><path d="M19 24v6a10 10 0 0 0 20 0v-5"/><circle cx="39" cy="21" r="4"/></svg></span></div>
-        <div class="txt"><h3>Clinic visits</h3><p>Examinations and advice for everyday problems, without a hospital stay.</p><div class="tags"><span>Check-ups</span><span>Diagnosis</span><span>Preventive care</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in if it is off its feed, lame or due a check.</span></div></div>
-      </article>
+  <!-- CASES -->
+  <div class="cases" id="cases">
+    <div class="wrap head rv">
+      <div><h2 class="h2">Cases from the hospital</h2><p class="sub">Short videos Dr. Khatri posts on YouTube. Some show open wounds.</p></div>
+      <div class="arrows"><button type="button" aria-label="Previous" data-dir="-1"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" aria-label="Next" data-dir="1"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
     </div>
-  </section>
+    <div class="rail" id="rail"></div>
+  </div>
 
   <!-- VISIT -->
   <section class="wrap" id="visit">
@@ -264,46 +267,65 @@ button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-in
       </div>
     </div>
   </section>
-
-  <!-- FOLLOW -->
-  <div class="close">
-    <div class="wrap">
-      <h2 class="h2 rv">Follow his work</h2>
-      <p class="sub rv">Real cases, updates from the practice and his professional profile.</p>
-      <div class="follow">
-        <a class="ch yt rv" href="https://youtube.com/shorts/Odkuygr7EYg" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.8 15V9l5.8 3Z"/></svg><div class="row"><div><b>YouTube</b><span>Case videos</span></div><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" stroke="#fff" stroke-width="1.8"/></svg></div></a>
-        <a class="ch ig rv" href="https://www.instagram.com/reel/DLx4rojsoZm/" target="_blank" rel="noopener"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><div class="row"><div><b>Instagram</b><span>Reels from the hospital</span></div><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" stroke="#fff" stroke-width="1.8"/></svg></div></a>
-        <a class="ch wa rv" href="https://whatsapp.com/channel/0029Va5mRMZ5fM5SZUAa8732" target="_blank" rel="noopener"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><div class="row"><div><b>WhatsApp channel</b><span>Practice news and updates</span></div><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" stroke="#fff" stroke-width="1.8"/></svg></div></a>
-        <a class="ch li rv" href="https://www.linkedin.com/in/khatri-javed-84a07b73" target="_blank" rel="noopener"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm6 6h3.8v1.7c.6-1 1.9-2 3.8-2 4 0 4.4 2.6 4.4 6V21h-4v-5.5c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H12z"/></svg><div class="row"><div><b>LinkedIn</b><span>Professional profile</span></div><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" stroke="#fff" stroke-width="1.8"/></svg></div></a>
-      </div>
-      <div class="foot"><span>© <span id="y"></span> Dr. Javed Khatri, Ahmedabad</span><a href="https://www.drjaved.in">www.drjaved.in</a></div>
-    </div>
-  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="meta"><b>Dr. Javed Khatri</b>Equine vet &amp; surgeon, Ahmedabad · © <span id="y"></span> · <a href="https://www.drjaved.in">drjaved.in</a></div>
+    <nav class="social">
+      <a href="https://www.youtube.com/channel/UC46yXo0f2n6K0IBaFJigx1w" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e62117"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.8 15V9l5.8 3Z"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/reel/DLx4rojsoZm/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
+      <a href="https://whatsapp.com/channel/0029Va5mRMZ5fM5SZUAa8732" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25a35a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
+      <a href="https://www.linkedin.com/in/khatri-javed-84a07b73" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0a66c2"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm6 6h3.8v1.7c.6-1 1.9-2 3.8-2 4 0 4.4 2.6 4.4 6V21h-4v-5.5c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H12z"/></svg>LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="player"><button class="x" type="button" aria-label="Close video"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="box"></div></dialog>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});
 
+// all case videos from his YouTube channel
+const clips = [
+  ['gll9kTzu6OU','dental','Horse dentistry','Dental care'],
+  ['Psgb-TYvz4o','rasping','Dental rasping','Teeth grow all their life'],
+  ['jl3l8CCW-u4','eye','Equine eye','A sensitive organ'],
+  ['uGxoqTE5r_A','eye-worm','Eye worm','Very common in horses'],
+  ['RKrl28PBF_I','stable-exam','Eye worm examination','At the hospital'],
+  ['QUmoLoiEQKo','proud-flesh-rope','Proud flesh from a rope','Wound care'],
+  ['Odkuygr7EYg','proud-flesh-leg','Proud flesh on a lower leg','Wound care'],
+  ['xDT0Qnje2lQ','proud-flesh','Proud flesh injury','Wound care'],
+  ['d2ff83wpnp4','wound-healing','Wound healing','Before and after'],
+  ['yZLJKN4ofIs','face-after','Recovery without scarring','Injury repair'],
+  ['CIZp_E8epME','injury','Accidental injury','Injury repair']
+];
+const rail = document.getElementById('rail');
+rail.innerHTML = clips.map(([id,img,t,s]) => `<button class="clip" type="button" data-v="${id}"><div class="th"><img src="img/${img}.jpg" alt="" loading="lazy"><span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></div><b>${t}</b><span>${s}</span></button>`).join('');
+document.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () => rail.scrollBy({left: b.dataset.dir * rail.clientWidth * .8})));
+
+// play videos in a pop-up; a page opened as a local file can't embed YouTube, so it opens YouTube instead
+const dlg = document.getElementById('player'), box = dlg.querySelector('.box');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  const id = b.dataset.v;
+  if (location.protocol === 'file:') { window.open('https://youtube.com/shorts/' + id, '_blank', 'noopener'); return; }
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Case video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  dlg.showModal();
+});
+dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { box.innerHTML = ''; });
+
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
-}), {rootMargin:'0px 0px -12% 0px'});
+}), {rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv').forEach(el => {
   const g = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
-  el.style.transitionDelay = g.indexOf(el) * 80 + 'ms';
+  el.style.transitionDelay = Math.min(g.indexOf(el), 5) * 70 + 'ms';
   io.observe(el);
-});
-io.observe(document.getElementById('track'));
-
-// case video: plays in place on a real site; opened as a local file, YouTube refuses embeds, so open it on YouTube instead
-const caseBtn = document.getElementById('case');
-caseBtn.addEventListener('click', () => {
-  if (caseBtn.querySelector('iframe')) return;
-  const id = caseBtn.dataset.id;
-  if (location.protocol === 'file:') { window.open('https://youtube.com/shorts/' + id, '_blank', 'noopener'); return; }
-  caseBtn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Case video: proud flesh in a horse" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  caseBtn.style.cursor = 'default';
 });
 </script>
 </body>
