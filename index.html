@@ -12,7 +12,7 @@
 :root{
   --ink:#121a2f; --body:#4d5872; --soft:#8a94aa; --line:#e6eaf2;
   --tint:#f4f7fc; --blue:#3a5ce0; --blue-d:#2c49bd; --sky:#e7edfd;
-  --night:#0e1526;
+  --night:#0e1526; --mint:#e5f4e8; --green:#2f7a3f;
   --ease:cubic-bezier(.22,1,.36,1);
   --gut:clamp(20px,4vw,64px);
 }
@@ -95,31 +95,28 @@ section.wrap{margin-top:clamp(104px,11vw,176px)}
 .clip b{display:block;margin-top:14px;color:#fff;font:500 16px/1.35 Inter,sans-serif}
 .clip span{font-size:14px;color:#7f8aa1}
 
-/* professions */
-.pros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);margin-top:clamp(40px,4vw,64px)}
-.pro{display:flex;flex-direction:column;border-radius:32px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .45s var(--ease),transform .45s var(--ease)}
-.pro:hover{transform:translateY(-4px);box-shadow:0 0 0 1px transparent,0 36px 70px -36px rgba(30,50,110,.35)}
-.vis{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
-.vis.a{background:radial-gradient(circle at 50% 55%,#fff 0 18%,transparent 18.2%),radial-gradient(circle at 50% 55%,#dfe7fb 0 30%,transparent 30.2%),radial-gradient(circle at 50% 55%,#eaf0fd 0 44%,transparent 44.2%),#f3f6fd}
-.vis.b{background:radial-gradient(circle at 50% 55%,#fff 0 18%,transparent 18.2%),radial-gradient(circle at 50% 55%,#d8eedd 0 30%,transparent 30.2%),radial-gradient(circle at 50% 55%,#e7f5ea 0 44%,transparent 44.2%),#f2f9f3}
-.vis .big{position:relative;top:5%;color:var(--blue);transition:transform .8s var(--ease)}
-.vis.b .big{color:var(--green)}
-.pro:hover .vis .big{transform:scale(1.08) rotate(-4deg)}
-.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform 1s var(--ease)}
-.pro:hover .vis img{transform:scale(1.04)}
-button.vis{border:0;cursor:pointer;width:100%;background:#111;padding:0}
-button.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6))}
-button.vis .play{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;transition:transform .4s var(--ease)}
-button.vis:hover .play{transform:scale(1.08)}
-button.vis .cap{position:absolute;left:20px;bottom:16px;z-index:1;color:#fff;font-size:14px;font-weight:500}
-button.vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
-.pro .txt{padding:clamp(24px,2.4vw,36px)}
-.pro h3{font-size:clamp(24px,2vw,32px)}
-.pro p{margin-top:10px;font-size:clamp(15px,1.1vw,17px);max-width:46ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{padding:7px 14px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:14px}
-.pro .when{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--body)}
-.pro .when svg{flex:none;margin-top:3px;color:var(--green)}
+/* services intro + tabs */
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{padding:10px 18px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:15px;font-weight:500;transition:background .25s,color .25s}
+.jump a:hover{background:var(--ink);color:#fff}
+
+/* one profession */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:start;padding:clamp(56px,6vw,96px) 0;border-top:1px solid var(--line)}
+.prof:first-of-type{margin-top:clamp(40px,4vw,64px)}
+.prof .side{position:sticky;top:120px}
+.prof h3{font-size:clamp(30px,3vw,48px)}
+.prof .lead{margin-top:18px;font-size:clamp(16px,1.25vw,19px);max-width:50ch}
+.prof .when{margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--mint);color:#24412b;max-width:52ch}
+.prof .when b{display:block;font:600 15px Poppins,sans-serif;color:var(--green);margin-bottom:4px}
+.card{border-radius:28px;background:var(--tint);padding:clamp(24px,3vw,40px)}
+.card h4{font-size:18px;margin-bottom:18px}
+.list{list-style:none;display:grid;gap:2px}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #e3e8f2}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.list li i{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;margin-top:1px}
+.list li b{display:block;color:var(--ink);font-weight:600}
+.list li span{font-size:15px}
 
 /* visit */
 .visit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,120px);align-items:end}
@@ -163,7 +160,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .links{display:none}
 }
 @media (max-width:900px){
-  .hero,.about,.visit,.pros{grid-template-columns:1fr}
+  .hero,.about,.visit,.prof{grid-template-columns:1fr}
+  .prof .side{position:static}
   .portrait{justify-self:start;max-width:520px}
 }
 @media (max-width:620px){
@@ -229,26 +227,77 @@ dialog[open] .box{animation:pop .45s var(--ease)}
 
   <!-- SERVICES -->
   <section class="wrap" id="services">
-    <h2 class="h2 rv">What he does for horses</h2>
-    <p class="sub rv">Four kinds of care, all from one equine vet.</p>
-    <div class="pros">
-      <article class="pro rv">
-        <div class="vis a"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 41 27 21"/><path d="M27 21c5-6 11-10 15-9-1 5-6 10-12 12z"/><path d="M8 13c2.5 2.5 5-2.5 7.5 0s5-2.5 7.5 0"/></svg></span></div>
-        <div class="txt"><h3>Equine surgery</h3><p>His specialisation. He operates himself and follows the horse through recovery.</p><div class="tags"><span>Wounds &amp; cuts</span><span>Proud flesh &amp; growths</span><span>Emergency procedures</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in for a deep wound, a wound that won’t heal, or a lump.</span></div></div>
-      </article>
-      <article class="pro rv">
-        <div class="vis b"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14v28M24 10v32M33 14v28"/><circle cx="15" cy="11" r="2.6"/><circle cx="24" cy="7" r="2.6"/><circle cx="33" cy="11" r="2.6"/></svg></span></div>
-        <div class="txt"><h3>Equine acupuncture</h3><p>Used alongside regular treatment to support comfort and recovery.</p><div class="tags"><span>Back &amp; muscle soreness</span><span>Stiffness</span><span>Recovery support</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in if it seems stiff, sore or slow to recover.</span></div></div>
-      </article>
-      <article class="pro rv">
-        <div class="vis a"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22 24 8l19 14"/><path d="M10 19v23h28V19"/><path d="M19 42V31h10v11"/><path d="M24 14v8M20 18h8"/></svg></span></div>
-        <div class="txt"><h3>Indoor horse hospital</h3><p>His own private hospital, where horses stay for treatment and recovery.</p><div class="tags"><span>Indoor stabling</span><span>Daily treatment</span><span>Post-surgery rest</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>For horses that need care every day or close watching.</span></div></div>
-      </article>
-      <article class="pro rv">
-        <div class="vis b"><span class="big"><svg width="120" height="120" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6v10a8 8 0 0 0 16 0V6"/><path d="M19 24v6a10 10 0 0 0 20 0v-5"/><circle cx="39" cy="21" r="4"/></svg></span></div>
-        <div class="txt"><h3>Clinic visits</h3><p>Examinations and advice for everyday problems, without a hospital stay.</p><div class="tags"><span>Check-ups</span><span>Diagnosis</span><span>Preventive care</span></div><div class="when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Bring your horse in if it is off its feed, lame or due a check.</span></div></div>
-      </article>
+    <div class="svc-head rv">
+      <div><h2 class="h2">What he does for horses</h2><p class="sub">Four parts of one equine practice. Each is explained below, with when to bring your horse in.</p></div>
+      <nav class="jump"><a href="#surgery">Surgery</a><a href="#acupuncture">Acupuncture</a><a href="#hospital">Indoor hospital</a><a href="#clinic">Clinic</a></nav>
     </div>
+
+    <article class="prof" id="surgery">
+      <div class="side rv">
+        <h3>Equine surgery</h3>
+        <p class="lead">Surgery is Dr. Khatri's specialisation: his master's degree, the M.V.Sc, is in veterinary surgery. He examines the horse, carries out the procedure himself, and follows its recovery at his own hospital.</p>
+        <div class="when"><b>When to bring your horse in</b>A deep cut or wound, a wound that is not healing, a growth or lump, or any injury your regular care cannot manage.</div>
+      </div>
+      <div class="card rv">
+          <h4>What this covers</h4>
+          <ul class="list">
+            <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Wounds and lacerations</b><span>Cleaning, closing and managing cuts and deep wounds.</span></div></li>
+            <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Proud flesh and growths</b><span>Removing excess tissue, lumps and masses that stop a wound healing.</span></div></li>
+            <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Planned and emergency procedures</b><span>Operations scheduled in advance, and urgent ones after an accident.</span></div></li>
+            <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Aftercare</b><span>Dressings and follow-up, with the option of recovering at the indoor hospital.</span></div></li>
+          </ul>
+        </div>
+    </article>
+
+    <article class="prof" id="acupuncture">
+      <div class="side rv">
+        <h3>Equine acupuncture</h3>
+        <p class="lead">Dr. Khatri is trained in acupuncture for horses. It is used alongside conventional treatment, not instead of it, to support comfort and recovery in horses where it can help.</p>
+        <div class="when"><b>When to bring your horse in</b>Your horse seems stiff or sore, is slow to recover from an injury, or needs extra support next to its regular treatment.</div>
+      </div>
+      <div class="card rv">
+        <h4>What this covers</h4>
+        <ul class="list">
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Back and muscle discomfort</b><span>Support for soreness and tension in working and riding horses.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Stiffness and movement</b><span>Helping horses that move stiffly or unevenly, after examination.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Recovery support</b><span>Used during recovery from injury or surgery, together with medical care.</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="prof" id="hospital">
+      <div class="side rv">
+        <h3>Indoor equine hospital</h3>
+        <p class="lead">Dr. Khatri owns and runs a private indoor hospital for horses in Ahmedabad. Horses that need daily treatment or close watching can stay there, under cover, instead of being treated at home.</p>
+        <div class="when"><b>When your horse may need to stay</b>After surgery, during treatment that has to happen every day, or when a horse is too unwell to be looked after at its own stable.</div>
+      </div>
+      <div class="card rv">
+        <h4>What a stay includes</h4>
+        <ul class="list">
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Indoor stabling</b><span>A sheltered space away from heat, rain and dust while the horse heals.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Daily treatment</b><span>Wound dressings, medicines and checks given on schedule.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Close monitoring</b><span>The horse is watched by the vet who is treating it.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Recovery after surgery</b><span>Rest and aftercare in one place until the horse can go home.</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="prof" id="clinic">
+      <div class="side rv">
+        <h3>Clinic and general equine care</h3>
+        <p class="lead">Not every visit needs a hospital stay. At his clinic in Ahmedabad, owners can bring a horse for an examination, a diagnosis, or advice on its everyday health.</p>
+        <div class="when"><b>When to bring your horse in</b>Your horse is off its feed, lame, losing condition, behaving unusually, or due for a routine check.</div>
+      </div>
+      <div class="card rv">
+        <h4>What this covers</h4>
+        <ul class="list">
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Check-ups</b><span>A full examination when something seems wrong, or as routine.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Diagnosis and treatment</b><span>Finding the cause of illness or lameness, and starting treatment.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Preventive care advice</b><span>Guidance on vaccination, deworming and keeping a horse healthy.</span></div></li>
+          <li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b>Referral to the hospital</b><span>If a horse needs surgery or a stay, it moves to his own hospital.</span></div></li>
+        </ul>
+      </div>
+    </article>
   </section>
 
   <!-- CASES -->
