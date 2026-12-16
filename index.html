@@ -102,16 +102,23 @@ section{padding-top:clamp(72px,9vw,112px)}
 
 /* media */
 .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.reel{position:relative;display:block;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/5}
-.reel .ph{position:absolute;inset:0}
-.reel .ph::before{content:"";position:absolute;inset:0;background:inherit;transition:transform 1s var(--ease)}
-.reel:hover .ph::before{transform:scale(1.06)}
-.reel .ph::after{content:none}
-.reel .tag{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;background:#fff;font:500 14px Inter,sans-serif;color:var(--ink)}
-.reel .tag i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.reel .play{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--ink);transition:transform .45s var(--ease)}
+.reel{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:420px;padding:28px;border-radius:var(--r-l);overflow:hidden;color:#fff;isolation:isolate;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.reel:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(20,30,70,.5)}
+.reel .logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.reel h3{color:#fff;font-size:26px}
+.reel p{margin-top:8px;color:rgba(255,255,255,.86);font-size:15.5px;max-width:28ch}
+.reel .cta{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--ink);font:500 15px Inter,sans-serif}
+.reel .cta svg{transition:transform .3s var(--ease)}
+.reel:hover .cta svg{transform:translateX(3px)}
+.reel.ig{background:radial-gradient(circle at 20% 110%,#fdc15b 0,#f56040 28%,#d62976 52%,#962fbf 74%,#4f5bd5 100%)}
+.reel.wa{background:linear-gradient(160deg,#2bd46b 0%,#128c7e 100%)}
+.reel.yt{background:#111}
+.reel.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;z-index:-2;transition:transform 1s var(--ease)}
+.reel.yt:hover img{transform:scale(1.05)}
+.reel.yt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.8) 100%)}
+.reel.yt .logo{background:#ff0000}
+.reel .play{position:absolute;left:50%;top:46%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#111;transition:transform .45s var(--ease)}
 .reel:hover .play{transform:scale(1.1)}
-.reel .cap{position:absolute;left:16px;right:16px;bottom:16px;font:500 15px/1.4 Inter,sans-serif;color:var(--ink);padding:14px 16px;border-radius:var(--r-s);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -237,23 +244,21 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
   <section id="work">
     <div class="shead rv"><h2>See his work with horses</h2><p>Short videos of real cases and everyday work at the hospital.</p></div>
     <div class="reels">
-      <a class="reel rv" href="https://www.instagram.com/reel/DLx4rojsoZm/" target="_blank" rel="noopener">
-        <div class="ph"></div>
-        <span class="tag"><i style="background:linear-gradient(45deg,#f9a03f,#d62976,#7a3cd1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg></i>Instagram</span>
-        <i class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i>
-        <span class="cap">Watch a case on Instagram</span>
+      <a class="reel yt rv" href="https://youtube.com/shorts/Odkuygr7EYg" target="_blank" rel="noopener">
+        <img src="yt-short.jpg" alt="A horse's leg with a wound near the hoof, from one of Dr. Khatri's case videos" loading="lazy">
+        <i class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M9 7.5v9l7.5-4.5z"/></svg></i>
+        <div><h3>YouTube</h3><p>Watch a recent case from the hospital.</p></div>
+        <span class="cta">Watch on YouTube <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a>
-      <a class="reel rv" href="https://youtube.com/shorts/Odkuygr7EYg" target="_blank" rel="noopener">
-        <div class="ph"></div>
-        <span class="tag"><i style="background:#e62117"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i>YouTube</span>
-        <i class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i>
-        <span class="cap">Watch a case on YouTube</span>
+      <a class="reel ig rv" href="https://www.instagram.com/reel/DLx4rojsoZm/" target="_blank" rel="noopener">
+        <i class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></i>
+        <div><h3>Instagram</h3><p>Reels of treatments and everyday work with horses.</p></div>
+        <span class="cta">Open on Instagram <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a>
-      <a class="reel rv" href="https://whatsapp.com/channel/0029Va5mRMZ5fM5SZUAa8732" target="_blank" rel="noopener">
-        <div class="ph"></div>
-        <span class="tag"><i style="background:#25a35a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.3z"/></svg></i>WhatsApp</span>
-        <i class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i>
-        <span class="cap">Get news and updates on WhatsApp</span>
+      <a class="reel wa rv" href="https://whatsapp.com/channel/0029Va5mRMZ5fM5SZUAa8732" target="_blank" rel="noopener">
+        <i class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></i>
+        <div><h3>WhatsApp channel</h3><p>News and updates from the practice, straight to your phone.</p></div>
+        <span class="cta">Follow the channel <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a>
     </div>
   </section>
