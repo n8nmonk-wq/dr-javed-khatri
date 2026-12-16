@@ -56,9 +56,8 @@ svg{display:block}
 .band{position:relative;overflow:hidden;background:linear-gradient(180deg,#f3f8f4 0%,#eef3fc 60%,#fff 100%)}
 .band::before,.band::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
 .band::before{width:62vw;height:62vw;max-width:980px;max-height:980px;right:-14vw;top:-18vw;background:radial-gradient(circle,#dbe4fc 0%,rgba(219,228,252,0) 68%)}
-.band::after{width:44vw;height:44vw;left:-16vw;bottom:-22vw;background:radial-gradient(circle,#dff1e3 0%,rgba(223,241,227,0) 68%)}
-.hero{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,96px);align-items:end;min-height:min(100svh,980px);padding-top:clamp(110px,14vh,150px)}
-.hero > div:first-child{align-self:center;padding-bottom:clamp(40px,6vh,80px)}
+.band::after{width:40vw;height:40vw;left:-14vw;top:30%;background:radial-gradient(circle,#dff1e3 0%,rgba(223,241,227,0) 68%)}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,112px);align-items:center;padding-top:clamp(112px,13vh,148px);padding-bottom:clamp(56px,8vh,104px)}
 .hero h1{font-size:clamp(38px,4.8vw,76px)}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero .lead{margin-top:20px;font-size:clamp(16px,1.25vw,18px);max-width:46ch}
@@ -68,13 +67,9 @@ svg{display:block}
 .facts div:last-child{border:0;margin:0;padding:0}
 .facts b{display:block;font:600 16px Poppins,sans-serif;color:var(--ink)}
 .facts span{font-size:14px;color:var(--soft)}
-.portrait{position:relative;justify-self:end;width:100%;max-width:480px;aspect-ratio:4/5}
-.portrait .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
-.portrait::before{content:"";position:absolute;inset:-28px -28px 0;border-radius:999px 999px 0 0;border:1px solid rgba(58,92,224,.16);border-bottom:0}
-.portrait .card{position:absolute;left:-36px;bottom:56px;min-width:260px;box-shadow:0 20px 40px -20px rgba(30,50,110,.35);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:var(--r-s);background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.portrait .card b{display:block;font:600 15px Poppins,sans-serif;color:var(--ink)}
-.portrait .card span{font-size:13px}
-.portrait .card i{width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none}
+.portrait{position:relative;justify-self:end;width:calc(100% - 36px);max-width:460px;aspect-ratio:4/5;margin:18px}
+.portrait .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 32px 32px;box-shadow:0 40px 80px -40px rgba(30,50,110,.45)}
+.portrait::before{content:"";position:absolute;inset:-18px;border-radius:999px 999px 44px 44px;border:1px solid rgba(58,92,224,.16)}
 
 /* section scaffolding */
 section{padding-top:clamp(72px,9vw,112px)}
@@ -150,11 +145,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 @media (max-width:980px){
   .links{display:none}
   .hero,.about,.contact{grid-template-columns:1fr}
-  .hero{min-height:0;gap:8px}
+  .hero{gap:48px;padding-bottom:48px}
+  .portrait{max-width:360px!important}
   .portrait{justify-self:center;max-width:420px}
-  .portrait::before{inset:-16px -16px 0}
-  .portrait .card{left:16px;right:16px;bottom:24px;min-width:0}
-  .about .ph{aspect-ratio:16/11}
+  .portrait::before{inset:-12px}
+    .about .ph{aspect-ratio:16/11}
   .shead{flex-direction:column;align-items:flex-start;gap:10px}
 }
 @media (max-width:720px){
@@ -206,10 +201,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
     </div>
     <div class="portrait">
       <img class="ph" src="portrait.jpg" alt="Dr. Javed Khatri" width="387" height="395">
-      <div class="card">
-        <div><b>Dr. Javed Khatri</b><span>Equine vet &amp; surgeon</span></div>
-        <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f7a3f" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></i>
-      </div>
     </div>
   </div>
  </div>
