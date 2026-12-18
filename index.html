@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#2a1714; --body:#6b5a55; --soft:#9c8b85; --line:#e6ddd3;
-  --cream:#eee7de; --sand:#f6f2ec; --rust:#7a2416; --rust-d:#5e1a0f; --amber:#c2652a;
-  --brown:#3a201b;
+  --ink:#0f1a22; --body:#4a5763; --soft:#7d8a97; --line:#e2e8ee;
+  --cream:#e9f1f6; --sand:#f4f7fa; --rust:#005888; --rust-d:#003f63; --amber:#2a8fc4;
+  --brown:#0b2233;
   --ease:cubic-bezier(.22,1,.36,1);
   --gut:clamp(16px,3vw,48px);
 }
@@ -34,12 +34,12 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .btn-r{background:var(--rust);color:#fff}
 .btn-r:hover{background:var(--rust-d)}
 .btn-w{background:#fff;color:var(--ink)}
-.btn-w:hover{background:var(--ink);color:#fff}
+.btn-w:hover{background:var(--cream);color:var(--rust)}
 
 /* nav */
 .nav{position:fixed;top:50px;left:clamp(16px,3vw,60px);right:clamp(16px,3vw,60px);z-index:30;transition:top .4s var(--ease)}
 .nav.scrolled{top:12px}
-.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100px;padding:0 20px;border-radius:24px;background:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(58,32,27,.35)}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100px;padding:0 20px;border-radius:24px;background:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -18px rgba(11,34,51,.35)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);line-height:1.15;font-size:15px}
 .brand img{height:52px;width:auto}
 .brand small{display:block;font-weight:500;color:var(--soft);font-size:12px}
@@ -49,11 +49,11 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .nav .btn{height:48px;padding:0 22px}
 
 /* hero */
-.hero{position:relative;height:clamp(700px,100vh,1080px);overflow:hidden;color:#fff;isolation:isolate;background:radial-gradient(60% 80% at 50% 45%,#e0954f 0%,#c4632c 40%,#9a3a1c 72%,#7a2214 100%)}
+.hero{position:relative;height:clamp(700px,100vh,1080px);overflow:hidden;color:#fff;isolation:isolate;background:radial-gradient(60% 80% at 50% 45%,#4fa6d6 0%,#1d7bb0 40%,#005888 72%,#003f63 100%)}
 .hero .info{position:absolute;top:0;right:clamp(20px,3.3vw,64px);height:44px;display:flex;align-items:center;gap:28px;font-size:14px;font-weight:600;z-index:3}
 .hero .info span,.hero .info button{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:14px}
 .hero .person{position:absolute;left:50%;bottom:0;height:min(calc(100% - 170px),50vw);aspect-ratio:1100/1003;translate:-50% 0;z-index:-1;pointer-events:none}
-.hero .person img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:sepia(.3) saturate(1.12);mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.65) 100%);-webkit-mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.65) 100%)}
+.hero .person img{width:100%;height:100%;object-fit:contain;object-position:bottom;mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.65) 100%);-webkit-mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.65) 100%)}
 .hero .giant{position:absolute;left:0;right:0;bottom:-.14em;z-index:-2;text-align:center;font-weight:600;font-size:clamp(110px,17vw,340px);letter-spacing:-.07em;line-height:1;color:rgba(255,255,255,.14);white-space:nowrap;pointer-events:none}
 .hero .col{position:absolute;top:clamp(190px,24vh,250px);bottom:clamp(40px,6vh,72px);z-index:2;display:flex;flex-direction:column;justify-content:space-between}
 .hero .col.l{left:clamp(20px,3.3vw,64px);width:min(30vw,560px)}
@@ -67,7 +67,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .hero .stats>div>span{font-size:13px;color:rgba(255,255,255,.75)}
 .tour{position:relative;width:100%;max-width:230px;aspect-ratio:230/248;border-radius:20px;overflow:hidden;color:#fff;text-align:center;isolation:isolate}
 .tour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 60%;z-index:-2;transition:transform 1s var(--ease)}
-.tour::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(210,130,70,.35),rgba(170,80,35,.75))}
+.tour::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(70,160,210,.35),rgba(20,100,150,.75))}
 .tour:hover img{transform:scale(1.06)}
 .tour .pl{position:absolute;left:50%;top:44%;translate:-50% -50%;width:50px;height:50px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transition:scale .35s var(--ease)}
 .tour:hover .pl{scale:1.1}
@@ -76,9 +76,9 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .circle:hover{transform:translateY(-8px);background:var(--ink);color:#fff}
 /* care cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,60px)}
-.cc{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px #d9b9ad;padding:22px;text-align:left;isolation:isolate;background:var(--sand)}
+.cc{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px #b8d0de;padding:22px;text-align:left;isolation:isolate;background:var(--sand)}
 .cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
-.cc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,8,5,.25) 0%,rgba(20,8,5,0) 30%,rgba(20,8,5,0) 50%,rgba(20,8,5,.82) 100%)}
+.cc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,14,22,.25) 0%,rgba(4,14,22,0) 30%,rgba(4,14,22,0) 50%,rgba(4,14,22,.82) 100%)}
 .cc:hover img{transform:scale(1.05)}
 .cc .pill{color:#fff;align-self:flex-start;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .cc h3{color:#fff;font-size:clamp(28px,2.4vw,40px)}
@@ -88,20 +88,20 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 
 /* services */
 .svc{margin-top:clamp(96px,10vw,160px);background:var(--cream);padding:clamp(72px,8vw,128px) 0}
-.word{position:relative;text-align:center}
-.word .big{font-size:clamp(96px,17vw,300px);font-weight:600;letter-spacing:-.07em;line-height:.9;background:linear-gradient(180deg,#a0553f 0%,rgba(160,85,63,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.word .chip{position:absolute;padding:9px 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:clamp(12px,1vw,15px);font-weight:600;box-shadow:0 14px 30px -12px rgba(58,32,27,.35);white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.word{position:relative;text-align:center;padding:clamp(56px,5vw,80px) 0 0}
+.word .big{font-size:clamp(96px,17vw,300px);font-weight:600;letter-spacing:-.07em;line-height:.9;background:linear-gradient(180deg,#005888 0%,rgba(0,88,136,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .chip{position:absolute;padding:9px 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:clamp(12px,1vw,15px);font-weight:600;box-shadow:0 14px 30px -12px rgba(11,34,51,.35);white-space:nowrap;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -8px}}
-.word .sub{margin-top:-.4em;font-size:clamp(20px,2vw,32px);color:var(--ink);letter-spacing:-.02em;font-weight:500;position:relative}
-.list{margin-top:clamp(48px,5vw,80px);border-top:1px solid #d6cabd}
-.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid #d6cabd}
+.word .sub{margin-top:clamp(14px,1.6vw,26px);font-size:clamp(20px,2vw,32px);color:var(--ink);letter-spacing:-.02em;font-weight:500;position:relative}
+.list{margin-top:clamp(48px,5vw,80px);border-top:1px solid #d3dde6}
+.it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid #d3dde6}
 .it h3{font-size:clamp(34px,4.6vw,76px);font-weight:500;transition:color .3s,transform .5s var(--ease)}
 .it p{margin-top:8px;font-size:15px}
-.it .thumb{position:absolute;right:clamp(150px,14vw,220px);top:50%;width:clamp(120px,11vw,170px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;opacity:0;transform:translateY(-50%) rotate(6deg) scale(.9);transition:opacity .35s,transform .5s var(--ease);pointer-events:none;box-shadow:0 30px 50px -20px rgba(58,32,27,.5)}
+.it .thumb{position:absolute;right:clamp(150px,14vw,220px);top:50%;width:clamp(120px,11vw,170px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;opacity:0;transform:translateY(-50%) rotate(6deg) scale(.9);transition:opacity .35s,transform .5s var(--ease);pointer-events:none;box-shadow:0 30px 50px -20px rgba(11,34,51,.5)}
 .it .thumb img{width:100%;height:100%;object-fit:cover}
 .it:hover .thumb{opacity:1;transform:translateY(-50%) rotate(-3deg) scale(1)}
 .it:hover h3{color:var(--rust);transform:translateX(10px)}
-.it .more{height:44px;padding:0 20px;border-radius:999px;background:#e3cfc4;color:var(--rust);display:inline-flex;align-items:center;font-weight:600;font-size:14px;transition:background .25s,color .25s}
+.it .more{height:44px;padding:0 20px;border-radius:999px;background:#d6e6f0;color:var(--rust);display:inline-flex;align-items:center;font-weight:600;font-size:14px;transition:background .25s,color .25s}
 .it:hover .more{background:var(--rust);color:#fff}
 
 /* hospital */
@@ -109,7 +109,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .big-card{position:relative;aspect-ratio:5/4;border-radius:30px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;isolation:isolate;text-align:left}
 .big-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.2s var(--ease)}
 .big-card:hover img{transform:scale(1.04)}
-.glass{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(18px,2vw,28px);border-radius:22px;background:rgba(60,40,35,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff}
+.glass{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(18px,2vw,28px);border-radius:22px;background:rgba(10,35,52,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff}
 .glass .pill{color:#fff;margin-bottom:14px}
 .glass h3{color:#fff;font-size:clamp(26px,2.6vw,44px);max-width:14ch}
 .glass .lk{flex:none;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
@@ -123,7 +123,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 
 /* recognition */
 .recog{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:center}
-.letter{position:relative;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 50px 90px -50px rgba(58,32,27,.45);rotate:-2deg;transition:rotate .6s var(--ease)}
+.letter{position:relative;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 50px 90px -50px rgba(11,34,51,.45);rotate:-2deg;transition:rotate .6s var(--ease)}
 .letter:hover{rotate:0deg}
 .letter img{width:100%;height:auto}
 .recog h2{font-size:clamp(36px,4.4vw,72px);max-width:13ch}
@@ -142,17 +142,17 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 
 /* reviews */
 .rbento{display:grid;grid-template-columns:minmax(280px,.8fr) 2fr;gap:clamp(12px,1.4vw,22px);margin-top:clamp(32px,3.5vw,56px);align-items:start}
-.rscore{position:sticky;top:120px;padding:clamp(28px,2.6vw,40px);border-radius:32px;color:#fff;background:radial-gradient(80% 70% at 20% 0%,#c2652a,#7a2416 60%,#3a201b);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.rscore{position:sticky;top:120px;padding:clamp(28px,2.6vw,40px);border-radius:32px;color:#fff;background:radial-gradient(80% 70% at 20% 0%,#2a8fc4,#005888 60%,#0b2233);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .gline{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;background:#fff;color:var(--ink);padding:8px 14px 8px 10px;border-radius:999px}
 .big5{font-size:clamp(88px,8vw,140px);font-weight:500;letter-spacing:-.07em;line-height:.9;margin-top:18px}
 .rscore .stars{font-size:20px}
-.rscore p{color:#f3e2da;font-size:15px}
-.sub2{font-size:14px;color:#e0c4b9;padding-top:14px;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);width:100%}
+.rscore p{color:#dcebf4;font-size:15px}
+.sub2{font-size:14px;color:#b9cfdd;padding-top:14px;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);width:100%}
 .sub2 b{color:#fff;font-size:18px}
 .rscore .btn{margin-top:18px}
 .rgrid{columns:2;column-gap:clamp(12px,1.4vw,22px)}
-.rcard{break-inside:avoid;margin-bottom:clamp(12px,1.4vw,22px);display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(58,32,27,.35);transition:transform .45s var(--ease),box-shadow .3s}
-.rcard:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #d9b9ad,0 30px 50px -30px rgba(58,32,27,.45)}
+.rcard{break-inside:avoid;margin-bottom:clamp(12px,1.4vw,22px);display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(11,34,51,.35);transition:transform .45s var(--ease),box-shadow .3s}
+.rcard:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #b8d0de,0 30px 50px -30px rgba(11,34,51,.45)}
 .rh{display:flex;align-items:center;gap:12px}
 .rh i{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--rust));color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
 .rh span{flex:1;min-width:0}
@@ -166,9 +166,9 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 /* visit */
 .vmap{position:relative;margin-top:clamp(32px,3.5vw,56px);border-radius:clamp(24px,2.6vw,40px);overflow:hidden;background:var(--sand);height:clamp(480px,44vw,640px);box-shadow:inset 0 0 0 1px var(--line)}
 .vmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8)}
-.vpanel{position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:min(400px,calc(100% - 28px));display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:26px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 60px -30px rgba(42,23,20,.5)}
+.vpanel{position:absolute;right:clamp(20px,2.4vw,36px);bottom:clamp(20px,2.4vw,36px);width:min(400px,calc(100% - 40px));display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:26px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 60px -30px rgba(11,34,51,.5)}
 .vtab{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:20px;transition:background .3s,color .3s}
-.vtab:hover{background:rgba(122,36,22,.06)}
+.vtab:hover{background:rgba(0,88,136,.06)}
 .vtab.on{background:var(--rust);color:#fff}
 .vtab .vn{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--cream);color:var(--rust)}
 .vtab.on .vn{background:#fff}
@@ -182,11 +182,11 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .vtab a:hover{transform:scale(1.08)}
 /* footer */
 footer{margin-top:clamp(96px,10vw,160px);padding:0 clamp(10px,1.2vw,20px) clamp(10px,1.2vw,20px)}
-.fbox{position:relative;border-radius:clamp(28px,3vw,48px);overflow:hidden;color:#e9d9d2;background:radial-gradient(70% 90% at 85% 0%,#b4532a 0%,#7a2416 40%,#3a201b 85%);isolation:isolate}
+.fbox{position:relative;border-radius:clamp(28px,3vw,48px);overflow:hidden;color:#d5e3ec;background:radial-gradient(70% 90% at 85% 0%,#1d7bb0 0%,#005888 40%,#0b2233 85%);isolation:isolate}
 .fcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,96px);align-items:center;padding:clamp(56px,7vw,112px) clamp(24px,4vw,72px) clamp(40px,5vw,72px)}
 .fcta h2{color:#fff;font-size:clamp(44px,6.4vw,124px);line-height:.95;letter-spacing:-.06em;font-weight:500}
-.fcta h2 em{font-style:normal;color:#f1b27a}
-.fcta p{margin-top:24px;font-size:clamp(16px,1.2vw,19px);max-width:44ch;color:#e0cbc3}
+.fcta h2 em{font-style:normal;color:#8fd3f4}
+.fcta p{margin-top:24px;font-size:clamp(16px,1.2vw,19px);max-width:44ch;color:#c7d9e5}
 .fcta .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
 .badge{position:relative;width:clamp(170px,14vw,230px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--rust);display:grid;place-items:center;transition:transform .5s var(--ease)}
 .badge:hover{transform:scale(1.06) rotate(-4deg)}
@@ -197,18 +197,18 @@ footer{margin-top:clamp(96px,10vw,160px);padding:0 clamp(10px,1.2vw,20px) clamp(
 .marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);padding:clamp(14px,1.6vw,22px) 0}
 .marquee .mt{display:flex;gap:clamp(24px,3vw,48px);width:max-content;animation:slide 40s linear infinite;font-size:clamp(24px,2.6vw,44px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;color:#fff}
 .marquee .mt span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
-.marquee .mt i{font-style:normal;color:#f1b27a}
+.marquee .mt i{font-style:normal;color:#8fd3f4}
 .fbot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(22px,2.4vw,32px) clamp(24px,4vw,72px)}
 .fbrand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600}
 .fbrand img{height:46px;width:auto;background:#fff;border-radius:12px;padding:4px 6px}
-.fbrand small{display:block;font-weight:500;font-size:12px;color:#cdb3aa}
+.fbrand small{display:block;font-weight:500;font-size:12px;color:#a9bccb}
 .flinks{display:flex;gap:6px;flex-wrap:wrap}
 .flinks a{height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);transition:background .25s,color .25s}
 .flinks a:hover{background:#fff;color:var(--rust)}
-.fcopy{font-size:13px;color:#cdb3aa}
+.fcopy{font-size:13px;color:#a9bccb}
 /* toast (Sonner-style) */
 .toaster{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:60;display:grid;justify-items:center;pointer-events:none}
-.toast{grid-area:1/1;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px -12px rgba(40,20,10,.35);animation:tin .45s var(--ease)}
+.toast{grid-area:1/1;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px -12px rgba(5,25,40,.35);animation:tin .45s var(--ease)}
 .toast i{width:22px;height:22px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center}
 .toast.out{animation:tout .3s ease forwards}
 @keyframes tin{from{opacity:0;transform:translateY(16px) scale(.96)}}
@@ -216,7 +216,7 @@ footer{margin-top:clamp(96px,10vw,160px);padding:0 clamp(10px,1.2vw,20px) clamp(
 /* player */
 dialog{margin:auto;border:0;padding:0;background:transparent;width:min(420px,92vw);overflow:visible}
 dialog.wide{width:min(1000px,94vw)}
-dialog::backdrop{background:rgba(30,15,10,.82);backdrop-filter:blur(6px)}
+dialog::backdrop{background:rgba(4,18,28,.82);backdrop-filter:blur(6px)}
 dialog .box{position:relative;aspect-ratio:9/16;max-height:86vh;border-radius:22px;overflow:hidden;background:#000}
 dialog.wide .box{aspect-ratio:16/9}
 dialog iframe{width:100%;height:100%;border:0}
@@ -248,7 +248,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .nav .bar{height:72px}
   .hero .person{left:50%;top:auto;bottom:150px;height:auto;width:min(140vw,660px,calc((100svh - 230px)*1.097));translate:-50% 0}
   .hero .person img{height:auto;mask-image:linear-gradient(180deg,#000 62%,transparent 96%);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
-  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(58,20,12,0) 46%,rgba(58,20,12,.7) 62%,#2a100c 80%)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,30,46,0) 46%,rgba(7,30,46,.7) 62%,#071a26 80%)}
   .hero .giant{display:none}
   .hero .col{position:absolute;left:16px!important;right:16px!important;width:auto!important;top:auto;z-index:2}
   .hero .col.l{bottom:120px;display:block}
@@ -268,6 +268,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .duo,.recog{grid-template-columns:1fr}
   .letter{max-width:460px}
   .it .thumb{display:none}
+  .word .chip{display:none}
+  .word{padding-top:0}
   .rbento{grid-template-columns:1fr}
   .rscore{position:static}
   .fcta{grid-template-columns:1fr}
@@ -363,10 +365,10 @@ dialog[open] .box{animation:pop .45s var(--ease)}
     <div class="wrap">
       <div class="word rv">
         <div class="big">services</div>
-        <span class="chip" style="left:12%;top:18%">Surgery</span>
-        <span class="chip" style="left:22%;top:62%;animation-delay:-2s">Wound care</span>
-        <span class="chip" style="right:14%;top:12%;animation-delay:-1s">Acupuncture</span>
-        <span class="chip" style="right:6%;top:46%;animation-delay:-3s">Hospital stay</span>
+        <span class="chip" style="left:4%;top:34%">Surgery</span>
+        <span class="chip" style="left:14%;top:4%;animation-delay:-2s">Wound care</span>
+        <span class="chip" style="right:14%;top:4%;animation-delay:-1s">Acupuncture</span>
+        <span class="chip" style="right:4%;top:34%;animation-delay:-3s">Hospital stay</span>
         <p class="sub">Everything a horse needs, from one equine vet</p>
       </div>
       <div class="list">
@@ -424,9 +426,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}
         <div class="stars">★★★★★</div>
         <p>49 reviews of the Jethalaj hospital</p>
         <div class="sub2"><b>4.8</b> ★ · 52 reviews of the Old City clinic</div>
-        <a class="btn btn-w" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener">Read all on Google</a>
+        <a class="btn btn-w" href="https://maps.google.com/?cid=3275711473702161022" target="_blank" rel="noopener">Read all on Google</a>
       </div>
-      <div class="rgrid"><a class="rcard" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>V</i><span><b>Vishwas Jadav</b><small>11 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Can trust this Doc blindly, doesn&#x27;t matter if you&#x27;re new Horse parent or have prior experience. No unnecessary bills, no unnecessary medications, helps us to with situations wheather it&#x27;s related to building the muscles, stabling or behavioural issues. He&#x27;s best for all</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>B</i><span><b>Burhanuddin Parawala</b><small>5 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Our horse had abscess with fistula drainage the pus from her neck area. We really lost hope until we contacted dr. Javed. His treatment saved her and she got better and stronger with time. Do consult him for all your equine related issues.</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>P</i><span><b>piyush rabari</b><small>10 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed is an outstanding equine veterinarian. His knowledge and expertise in handling horses are truly impressive. He diagnosed the issue quickly and provided the best care for my horse.</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>S</i><span><b>Shaikh Ayaj</b><small>8 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed Sir King of Equine Treatment.. Always Right Advice On Right Time.. No Unnecessary Treatment and No Unnecessary Billing..Honest Doctor I Have Ever Seen..</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>A</i><span><b>Aarsh Divatia</b><small>4 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Brilliant vet for Horses. Best and simple solutions to all diseases and ailments.</p></a></div>
+      <div class="rgrid"><a class="rcard" href="https://maps.google.com/?cid=3275711473702161022" target="_blank" rel="noopener"><div class="rh"><i>V</i><span><b>Vishwas Jadav</b><small>11 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Can trust this Doc blindly, doesn&#x27;t matter if you&#x27;re new Horse parent or have prior experience. No unnecessary bills, no unnecessary medications, helps us to with situations wheather it&#x27;s related to building the muscles, stabling or behavioural issues. He&#x27;s best for all</p></a><a class="rcard" href="https://maps.google.com/?cid=4755694766778903386" target="_blank" rel="noopener"><div class="rh"><i>B</i><span><b>Burhanuddin Parawala</b><small>5 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Our horse had abscess with fistula drainage the pus from her neck area. We really lost hope until we contacted dr. Javed. His treatment saved her and she got better and stronger with time. Do consult him for all your equine related issues.</p></a><a class="rcard" href="https://maps.google.com/?cid=3275711473702161022" target="_blank" rel="noopener"><div class="rh"><i>P</i><span><b>piyush rabari</b><small>10 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed is an outstanding equine veterinarian. His knowledge and expertise in handling horses are truly impressive. He diagnosed the issue quickly and provided the best care for my horse.</p></a><a class="rcard" href="https://maps.google.com/?cid=3275711473702161022" target="_blank" rel="noopener"><div class="rh"><i>S</i><span><b>Shaikh Ayaj</b><small>8 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed Sir King of Equine Treatment.. Always Right Advice On Right Time.. No Unnecessary Treatment and No Unnecessary Billing..Honest Doctor I Have Ever Seen..</p></a><a class="rcard" href="https://maps.google.com/?cid=4755694766778903386" target="_blank" rel="noopener"><div class="rh"><i>A</i><span><b>Aarsh Divatia</b><small>4 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Brilliant vet for Horses. Best and simple solutions to all diseases and ailments.</p></a></div>
     </div>
   </section>
 
@@ -436,8 +438,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}
     <div class="vmap rv">
       <iframe id="vframe" src="https://maps.google.com/maps?q=Jethalaj%20Equine%20Hospital&amp;output=embed" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div class="vpanel">
-        <button class="vtab on" type="button" data-map="https://maps.google.com/maps?q=Jethalaj%20Equine%20Hospital&amp;output=embed"><span class="vn">01</span><span><b>Equine Hospital</b><small>Jethalaj, Gujarat 382722</small><em class="open">Open 24 hours</em></span><a href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798" target="_blank" rel="noopener" aria-label="Directions to the hospital">↗</a></button>
-        <button class="vtab" type="button" data-map="https://maps.google.com/maps?q=Dr%20Javed%20Veterinary%20Care%20Madina%20Chowk%20Jamalpur%20Ahmedabad&amp;output=embed"><span class="vn">02</span><span><b>Old City Clinic</b><small>1365 Madina Chowk, Jamalpur, Ahmedabad</small><em class="open">9 AM – 9 PM</em></span><a href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249" target="_blank" rel="noopener" aria-label="Directions to the clinic">↗</a></button>
+        <button class="vtab on" type="button" data-map="https://maps.google.com/maps?q=Jethalaj%20Equine%20Hospital&amp;output=embed"><span class="vn">01</span><span><b>Equine Hospital</b><small>Jethalaj, Gujarat 382722</small><em class="open">Open 24 hours</em></span><a href="https://maps.google.com/?cid=3275711473702161022" target="_blank" rel="noopener" aria-label="Directions to the hospital">↗</a></button>
+        <button class="vtab" type="button" data-map="https://maps.google.com/maps?q=Dr%20Javed%20Veterinary%20Care%20Madina%20Chowk%20Jamalpur%20Ahmedabad&amp;output=embed"><span class="vn">02</span><span><b>Old City Clinic</b><small>1365 Madina Chowk, Jamalpur, Ahmedabad</small><em class="open">9 AM – 9 PM</em></span><a href="https://maps.google.com/?cid=4755694766778903386" target="_blank" rel="noopener" aria-label="Directions to the clinic">↗</a></button>
       </div>
     </div>
   </section>
