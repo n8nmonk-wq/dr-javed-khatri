@@ -57,7 +57,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .hero .tint{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 55% 60%,rgba(214,120,60,0) 0%,rgba(150,55,25,.25) 100%);mix-blend-mode:multiply;pointer-events:none}
 .hero .intro{position:absolute;left:clamp(20px,3.3vw,64px);top:clamp(190px,24vh,250px);z-index:2;max-width:min(600px,38vw)}
 .hero h1{color:#fff;font-size:clamp(48px,5.2vw,100px);font-weight:500;letter-spacing:-.055em;line-height:.98}
-.hero .intro p{margin-top:clamp(28px,5vh,56px);font-size:clamp(15px,1vw,17px);font-weight:500;line-height:1.75;color:rgba(255,255,255,.9);max-width:40ch}
+.hero .intro p{margin-top:clamp(20px,2.6vh,32px);font-size:clamp(15px,1vw,17px);font-weight:500;line-height:1.75;color:rgba(255,255,255,.9);max-width:40ch}
 .tour{position:absolute;right:clamp(20px,3.3vw,64px);top:clamp(190px,24vh,250px);z-index:2;width:clamp(180px,12vw,230px);aspect-ratio:230/248;border-radius:20px;overflow:hidden;color:#fff;text-align:center;isolation:isolate}
 .tour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 60%;z-index:-2;transition:transform 1s var(--ease)}
 .tour::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(210,130,70,.35),rgba(170,80,35,.75))}
@@ -65,8 +65,8 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .tour .pl{position:absolute;left:50%;top:46%;translate:-50% -50%;width:50px;height:50px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transition:scale .35s var(--ease)}
 .tour:hover .pl{scale:1.1}
 .tour b{position:absolute;left:12px;right:12px;bottom:22px;font-size:clamp(18px,1.35vw,24px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
-.hero .giant{position:absolute;right:clamp(20px,3.3vw,64px);bottom:-.06em;z-index:1;text-align:right;font-weight:500;font-size:clamp(96px,15vw,300px);letter-spacing:-.07em;line-height:.8;background:linear-gradient(180deg,#fff 0%,#fff 35%,rgba(255,255,255,.15) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
-.circle{position:absolute;left:clamp(20px,3.3vw,64px);bottom:calc(-1 * clamp(70px,7vw,130px));z-index:2;width:clamp(200px,14vw,270px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:start center;padding-top:clamp(60px,4.6vw,90px);font-size:16px;font-weight:500;transition:transform .5s var(--ease),background .3s,color .3s}
+.hero .giant{position:absolute;right:clamp(20px,3.3vw,64px);bottom:clamp(40px,6vh,72px);z-index:1;text-align:right;font-weight:500;font-size:clamp(80px,10.5vw,220px);letter-spacing:-.06em;line-height:.8;background:linear-gradient(180deg,#fff 0%,#fff 35%,rgba(255,255,255,.15) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+.circle{position:absolute;left:clamp(20px,3.3vw,64px);bottom:clamp(40px,6vh,72px);z-index:2;width:clamp(150px,10vw,190px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;padding-top:0;font-size:16px;font-weight:500;transition:transform .5s var(--ease),background .3s,color .3s}
 .circle:hover{transform:translateY(-10px);background:var(--ink);color:#fff}
 /* care cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,60px)}
@@ -205,7 +205,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .tour{top:auto;bottom:190px;right:12px;width:118px}
   .tour b{font-size:15px;bottom:12px}
   .tour .pl{width:38px;height:38px}
-  .circle{width:170px;padding-top:50px}
+  .circle{width:130px;font-size:14px}
+  .hero .giant{font-size:64px;bottom:200px}
   .cards{grid-template-columns:1fr 1fr}
   .cards .cc:last-child{grid-column:1/-1;aspect-ratio:16/10}
   .duo,.recog{grid-template-columns:1fr}
@@ -257,11 +258,11 @@ dialog[open] .box{animation:pop .45s var(--ease)}
     <div class="tint"></div>
     <div class="intro">
       <h1 class="up">Where<br>Horses Heal<br>Better</h1>
-      <p class="up" style="animation-delay:.1s">Dr. Javed Khatri, equine surgeon. 18+ years treating horses, with his own equine hospital near Ahmedabad.</p>
+      <p class="up" style="animation-delay:.1s">Equine surgery, wound care and hospital stays near Ahmedabad. Treating horses since 2008.</p>
     </div>
-    <button class="tour up" style="animation-delay:.3s" data-v="ZiApPQYkJt0" data-wide><img src="img/paddock.jpg" alt="Horses at his hospital"><span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><b>See His<br>Hospital</b></button>
-    <div class="giant up" style="animation-delay:.25s" aria-hidden="true">equine</div>
-    <a class="circle up" style="animation-delay:.35s" href="#care">More About Care</a>
+    <button class="tour up" style="animation-delay:.3s" data-v="ZiApPQYkJt0" data-wide><img src="img/paddock.jpg" alt="Horses at the hospital"><span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><b>Tour the<br>Hospital</b></button>
+    <div class="giant up" style="animation-delay:.25s" aria-hidden="true">since 2008</div>
+    <a class="circle up" style="animation-delay:.35s" href="https://ftp.kivihealth.com/iam/javed.khatri.20700" target="_blank" rel="noopener">Book a Visit</a>
   </section>
 
   <!-- CARE -->
@@ -270,7 +271,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
     <div class="cards">
       <button class="cc rv" data-v="gll9kTzu6OU"><img src="img/dental.jpg" alt="Checking a horse's teeth" loading="lazy" style="object-position:50% 30%"><span class="pill">Routine</span><div class="row"><h3>Dental care</h3><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
       <button class="cc rv" data-v="jl3l8CCW-u4"><img src="img/eye.jpg" alt="Close-up of a horse's eye" loading="lazy" style="object-position:50% 40%"><span class="pill">Sensitive</span><div class="row"><h3>Eye care</h3><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
-      <button class="cc rv" data-v="RKrl28PBF_I"><img src="img/stable-exam.jpg" alt="Dr. Khatri examining a horse" loading="lazy" style="object-position:50% 30%"><span class="pill">At the stable</span><div class="row"><h3>Check-ups</h3><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
+      <button class="cc rv" data-v="RKrl28PBF_I"><img src="img/stable-exam.jpg" alt="Examining a horse at the stable" loading="lazy" style="object-position:50% 30%"><span class="pill">At the stable</span><div class="row"><h3>Check-ups</h3><span class="go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
     </div>
   </section>
 
@@ -286,7 +287,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
         <p class="sub">Everything a horse needs, from one equine vet</p>
       </div>
       <div class="list">
-        <a class="it rv" href="#" data-v="yZLJKN4ofIs"><div><h3>Equine surgery</h3><p>His specialisation, M.V.Sc in Surgery.</p></div><span class="thumb"><img src="img/injury.jpg" alt="" loading="lazy"></span><span class="more">Watch</span></a>
+        <a class="it rv" href="#" data-v="yZLJKN4ofIs"><div><h3>Equine surgery</h3><p>Specialised in surgery, M.V.Sc.</p></div><span class="thumb"><img src="img/injury.jpg" alt="" loading="lazy"></span><span class="more">Watch</span></a>
         <a class="it rv" href="#" data-v="Odkuygr7EYg"><div><h3>Proud flesh &amp; growths</h3><p>Removing tissue that stops a wound healing.</p></div><span class="thumb"><img src="img/proud-flesh-leg.jpg" alt="" loading="lazy" style="object-position:50% 70%"></span><span class="more">Watch</span></a>
         <a class="it rv" href="#" data-v="d2ff83wpnp4"><div><h3>Wounds &amp; lacerations</h3><p>Cleaning, closing and dressing until healed.</p></div><span class="thumb"><img src="img/injury.jpg" alt="" loading="lazy" style="object-position:60% 50%"></span><span class="more">Watch</span></a>
         <a class="it rv" href="#" data-v="uGxoqTE5r_A"><div><h3>Eye problems</h3><p>Eye worm, cloudy eyes and injuries.</p></div><span class="thumb"><img src="img/eye-worm.jpg" alt="" loading="lazy"></span><span class="more">Watch</span></a>
@@ -298,7 +299,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
 
   <!-- HOSPITAL -->
   <section class="wrap sec" id="hospital">
-    <h2 class="h2 rv">His own hospital,<br>built for horses</h2>
+    <h2 class="h2 rv">A hospital<br>built for horses</h2>
     <div class="duo">
       <button class="big-card rv" data-v="syV1fiW_9Lg" data-wide><img src="img/stables-night.jpg" alt="The hospital's stables lit at night" loading="lazy" style="object-position:30% 50%"><div class="glass"><div><span class="pill">Jethalaj Equine Hospital</span><h3>Indoor stables for treatment and recovery</h3></div><span class="lk">Watch tour <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
       <button class="big-card rv" data-v="ZiApPQYkJt0" data-wide><img src="img/paddock.jpg" alt="Horses resting in the hospital paddock" loading="lazy" style="object-position:40% 60%"><div class="glass"><div><span class="pill">Open ground</span><h3>Space to rest and recover</h3></div><span class="lk">Watch tour <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
@@ -338,7 +339,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
         <a href="https://share.google/pQtwHqXnDxfzqCeJD" target="_blank" rel="noopener"><span class="sc">4.8</span><span><span class="st">★★★★★</span><strong>Old City / Raikhad Clinic</strong><small>52 Google reviews</small></span></a>
       </div>
       <div class="quotes">
-        <div class="q"><h3>Quick diagnosis</h3><p>Reviewers repeatedly praise his equine expertise, quick diagnosis, 24-hour availability and straightforward advice.</p><div class="who"><i>G</i><span><b>Google reviews</b><span>SUMMARY</span></span></div></div>
+        <div class="q"><h3>Quick diagnosis</h3><p>Reviewers praise the equine expertise, quick diagnosis, 24-hour availability and straightforward advice.</p><div class="who"><i>G</i><span><b>Google reviews</b><span>SUMMARY</span></span></div></div>
         <div class="q"><h3>Animal oriented</h3><p>"Bahadur is our first horse and Dr Javed's been guiding us with his care. His approach is very animal oriented."</p><div class="who"><i>S</i><span><b>Swati Verma</b><span>HORSE OWNER</span></span></div></div>
         <div class="q"><h3>Best in Gujarat</h3><p>"Best equine veterinary surgeon in Gujarat! We learnt many skills from Dr Javed."</p><div class="who"><i>K</i><span><b>Kaushal Suthar</b><span>HORSE OWNER</span></span></div></div>
       </div>
