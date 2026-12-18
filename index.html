@@ -139,33 +139,68 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .clip b{display:block;margin-top:12px;color:var(--ink);font-weight:600;font-size:15px}
 
 /* reviews */
-.rev{position:relative;margin-top:clamp(96px,10vw,160px);background:var(--cream);border-radius:clamp(40px,6vw,96px);padding:clamp(56px,6vw,96px) clamp(16px,3vw,56px) 0;overflow:hidden}
-.rev .h2{margin-bottom:clamp(28px,3vw,44px)}
-.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);max-width:1280px;margin:0 auto}
-.map{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e0d3c6}
-.map iframe{display:block;width:100%;aspect-ratio:4/3;border:0}
-.map .bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px}
-.map b{color:var(--ink);font-size:16px}
-.map small{display:block;font-size:13px;color:var(--soft)}
-.map a{flex:none;height:40px;padding:0 16px;border-radius:999px;background:var(--rust);color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:background .25s}
-.map a:hover{background:var(--rust-d)}
-.rev .giant{margin-top:clamp(20px,3vw,40px);text-align:center;font-size:clamp(64px,11vw,220px);font-weight:300;letter-spacing:-.06em;line-height:.9;padding-bottom:.08em;color:#fff;opacity:.85;white-space:nowrap}
+.revs{margin-top:clamp(96px,10vw,160px);overflow:hidden}
+.revs .head2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,3.5vw,56px)}
+.revs .h2{text-align:left}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.score a{display:flex;align-items:center;gap:12px;height:60px;padding:0 20px 0 14px;border-radius:999px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s}
+.score a:hover{background:var(--cream)}
+.score b{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.03em}
+.score small{display:block;font-size:12px;color:var(--soft);line-height:1.2}
+.score strong{display:block;font-size:14px;color:var(--ink);line-height:1.2}
+.track{display:flex;gap:18px;width:max-content;animation:slide 60s linear infinite;padding:6px 0 10px}
+.revs:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 9px))}}
+.rcard{width:clamp(300px,26vw,420px);display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(58,32,27,.35);transition:transform .45s var(--ease),box-shadow .3s}
+.rcard:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #d9b9ad,0 30px 50px -30px rgba(58,32,27,.45)}
+.rh{display:flex;align-items:center;gap:12px}
+.rh i{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--rust));color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.rh span{flex:1;min-width:0}
+.rh b{display:block;color:var(--ink);font-size:15px;text-transform:capitalize}
+.rh small{font-size:13px;color:var(--soft)}
+.rh .g{flex:none}
+.stars{color:#fbbc04;letter-spacing:2px;font-size:15px}
+.rcard p{font-size:15px;line-height:1.65;color:var(--body)}
+.fade{position:relative}
+.fade::before,.fade::after{content:"";position:absolute;top:0;bottom:0;width:clamp(30px,8vw,140px);z-index:2;pointer-events:none}
+.fade::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.fade::after{right:0;background:linear-gradient(-90deg,#fff,rgba(255,255,255,0))}
+
+/* visit */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:clamp(32px,3.5vw,56px)}
+.vcard{border-radius:28px;overflow:hidden;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line)}
+.vcard iframe{display:block;width:100%;aspect-ratio:16/10;border:0;filter:saturate(.85)}
+.vcard .vb{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(20px,2vw,28px)}
+.vcard h3{font-size:clamp(22px,1.8vw,28px)}
+.vcard p{font-size:14px;margin-top:4px}
+.vcard .open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;color:#1e7a46}
+.vcard .open::before{content:"";width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px rgba(31,157,85,.15)}
 /* footer */
-footer{margin-top:clamp(96px,10vw,160px);background:var(--brown);color:#c9b5ae;padding:clamp(64px,7vw,104px) 0 0;overflow:hidden}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:clamp(28px,4vw,72px)}
-.fbrand img{height:64px;width:auto;background:#fff;border-radius:14px;padding:6px 8px}
-.fbrand p{margin-top:20px;max-width:30ch;font-size:15px}
-.fbrand .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.fbrand .btn{height:46px;padding:0 20px;font-size:14px}
-footer h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:16px}
-footer ul{list-style:none;display:grid;gap:12px;font-size:15px}
-footer ul a,footer ul button{color:#c9b5ae;transition:color .2s;text-align:left;font-size:15px}
-footer ul a:hover,footer ul button:hover{color:#fff}
-footer ul svg{display:inline;vertical-align:middle;margin-left:4px}
-footer ul small{display:block;font-size:13px;color:#8f7a73}
-.wordmark{margin-top:clamp(56px,6vw,96px);font-size:clamp(56px,11.4vw,230px);font-weight:600;letter-spacing:-.065em;line-height:.8;color:rgba(255,255,255,.07);white-space:nowrap;text-align:center;user-select:none}
-.fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 26px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
-.fbottom a:hover{color:#fff}
+footer{margin-top:clamp(96px,10vw,160px);padding:0 clamp(10px,1.2vw,20px) clamp(10px,1.2vw,20px)}
+.fbox{position:relative;border-radius:clamp(28px,3vw,48px);overflow:hidden;color:#e9d9d2;background:radial-gradient(70% 90% at 85% 0%,#b4532a 0%,#7a2416 40%,#3a201b 85%);isolation:isolate}
+.fcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,96px);align-items:center;padding:clamp(56px,7vw,112px) clamp(24px,4vw,72px) clamp(40px,5vw,72px)}
+.fcta h2{color:#fff;font-size:clamp(44px,6.4vw,124px);line-height:.95;letter-spacing:-.06em;font-weight:500}
+.fcta h2 em{font-style:normal;color:#f1b27a}
+.fcta p{margin-top:24px;font-size:clamp(16px,1.2vw,19px);max-width:44ch;color:#e0cbc3}
+.fcta .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.badge{position:relative;width:clamp(170px,14vw,230px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--rust);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.badge:hover{transform:scale(1.06) rotate(-4deg)}
+.badge svg.ring{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:spin 18s linear infinite}
+.badge text{font:700 10.5px Manrope,sans-serif;letter-spacing:3.2px;fill:var(--rust);text-transform:uppercase}
+.badge .ph{width:42%;aspect-ratio:1;border-radius:50%;background:var(--rust);color:#fff;display:grid;place-items:center}
+@keyframes spin{to{rotate:360deg}}
+.marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);padding:clamp(14px,1.6vw,22px) 0}
+.marquee .mt{display:flex;gap:clamp(24px,3vw,48px);width:max-content;animation:slide 40s linear infinite;font-size:clamp(24px,2.6vw,44px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;color:#fff}
+.marquee .mt span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.marquee .mt i{font-style:normal;color:#f1b27a}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(22px,2.4vw,32px) clamp(24px,4vw,72px)}
+.fbrand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600}
+.fbrand img{height:46px;width:auto;background:#fff;border-radius:12px;padding:4px 6px}
+.fbrand small{display:block;font-weight:500;font-size:12px;color:#cdb3aa}
+.flinks{display:flex;gap:6px;flex-wrap:wrap}
+.flinks a{height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);transition:background .25s,color .25s}
+.flinks a:hover{background:#fff;color:var(--rust)}
+.fcopy{font-size:13px;color:#cdb3aa}
 /* toast (Sonner-style) */
 .toaster{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:60;display:grid;justify-items:center;pointer-events:none}
 .toast{grid-area:1/1;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px -12px rgba(40,20,10,.35);animation:tin .45s var(--ease)}
@@ -222,8 +257,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .duo,.recog{grid-template-columns:1fr}
   .letter{max-width:460px}
   .it .thumb{display:none}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .fbrand{grid-column:1/-1}
+  .fcta{grid-template-columns:1fr}
+  .badge{width:150px}
+  .fbot{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:620px){
   .nav .bar{height:60px}
@@ -240,7 +276,8 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .creds div:nth-child(even){border-left:1px solid var(--line)!important}
   .creds div:first-child,.creds div:nth-child(2){border-top:0}
   .creds div:last-child{grid-column:1/-1;border-left:0!important}
-  .maps{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr}
+  .vcard .vb{flex-direction:column;align-items:flex-start}
   .word .chip{display:none}
   .glass{flex-direction:column;align-items:flex-start}
   .rev{border-radius:40px}
@@ -348,44 +385,49 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   </section>
 
   <!-- REVIEWS -->
-  <section class="wrap" id="reviews">
-    <div class="rev">
-      <h2 class="h2 rv">Rated by horse owners<br>on Google</h2>
-      <div class="maps">
-        <div class="map rv"><iframe src="https://maps.google.com/maps?q=Jethalaj%20Equine%20Hospital&amp;output=embed" title="Jethalaj Equine Hospital on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="bar2"><span><b>Jethalaj Equine Hospital</b><small>5.0 ★ · 49 Google reviews</small></span><a href="https://share.google/zjqUf9vDee8lpDvwE" target="_blank" rel="noopener">Read reviews ↗</a></div></div>
-        <div class="map rv"><iframe src="https://maps.google.com/maps?q=Dr%20Javed%20Veterinary%20Care%20Madina%20Chowk%20Jamalpur%20Ahmedabad&amp;output=embed" title="Old City / Raikhad Clinic on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="bar2"><span><b>Old City / Raikhad Clinic</b><small>4.8 ★ · 52 Google reviews</small></span><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr%20Javed%20Veterinary%20Clinic%20Madina%20Chowk%20Ahmedabad" target="_blank" rel="noopener">Read reviews ↗</a></div></div>
+  <section class="revs" id="reviews">
+    <div class="wrap head2">
+      <h2 class="h2 rv">What horse<br>owners say</h2>
+      <div class="score rv">
+        <a href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><b>5.0</b><span><strong>Hospital</strong><small>49 Google reviews</small></span></a>
+        <a href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><b>4.8</b><span><strong>Clinic</strong><small>52 Google reviews</small></span></a>
       </div>
-      <div class="giant" aria-hidden="true">owners say</div>
+    </div>
+    <div class="fade"><div class="track"><a class="rcard" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>V</i><span><b>Vishwas Jadav</b><small>11 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Can trust this Doc blindly, doesn&#x27;t matter if you&#x27;re new Horse parent or have prior experience. No unnecessary bills, no unnecessary medications, helps us to with situations wheather it&#x27;s related to building the muscles, stabling or behavioural issues. He&#x27;s best for all</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>B</i><span><b>Burhanuddin Parawala</b><small>5 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Our horse had abscess with fistula drainage the pus from her neck area. We really lost hope until we contacted dr. Javed. His treatment saved her and she got better and stronger with time. Do consult him for all your equine related issues.</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>P</i><span><b>piyush rabari</b><small>10 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed is an outstanding equine veterinarian. His knowledge and expertise in handling horses are truly impressive. He diagnosed the issue quickly and provided the best care for my horse.</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>S</i><span><b>Shaikh Ayaj</b><small>8 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed Sir King of Equine Treatment.. Always Right Advice On Right Time.. No Unnecessary Treatment and No Unnecessary Billing..Honest Doctor I Have Ever Seen..</p></a><a class="rcard" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>A</i><span><b>Aarsh Divatia</b><small>4 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Brilliant vet for Horses. Best and simple solutions to all diseases and ailments.</p></a><a class="rcard" aria-hidden="true" tabindex="-1" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>V</i><span><b>Vishwas Jadav</b><small>11 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Can trust this Doc blindly, doesn&#x27;t matter if you&#x27;re new Horse parent or have prior experience. No unnecessary bills, no unnecessary medications, helps us to with situations wheather it&#x27;s related to building the muscles, stabling or behavioural issues. He&#x27;s best for all</p></a><a class="rcard" aria-hidden="true" tabindex="-1" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>B</i><span><b>Burhanuddin Parawala</b><small>5 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Our horse had abscess with fistula drainage the pus from her neck area. We really lost hope until we contacted dr. Javed. His treatment saved her and she got better and stronger with time. Do consult him for all your equine related issues.</p></a><a class="rcard" aria-hidden="true" tabindex="-1" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>P</i><span><b>piyush rabari</b><small>10 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed is an outstanding equine veterinarian. His knowledge and expertise in handling horses are truly impressive. He diagnosed the issue quickly and provided the best care for my horse.</p></a><a class="rcard" aria-hidden="true" tabindex="-1" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>S</i><span><b>Shaikh Ayaj</b><small>8 months ago · Hospital</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Dr. Javed Sir King of Equine Treatment.. Always Right Advice On Right Time.. No Unnecessary Treatment and No Unnecessary Billing..Honest Doctor I Have Ever Seen..</p></a><a class="rcard" aria-hidden="true" tabindex="-1" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249!9m1!1b1" target="_blank" rel="noopener"><div class="rh"><i>A</i><span><b>Aarsh Divatia</b><small>4 years ago · Clinic</small></span><svg class="g" width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div><div class="stars">★★★★★</div><p>Brilliant vet for Horses. Best and simple solutions to all diseases and ailments.</p></a></div></div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="wrap sec" id="visit">
+    <h2 class="h2 rv">Find the hospital<br>and clinic</h2>
+    <div class="vgrid">
+      <div class="vcard rv"><iframe src="https://maps.google.com/maps?q=Jethalaj%20Equine%20Hospital&amp;output=embed" title="Hospital location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="vb"><div><h3>Equine Hospital</h3><p>Jethalaj, Gujarat 382722</p><span class="open">Open 24 hours</span></div><a class="btn btn-r" href="https://www.google.com/maps/place/Dr.+Javed+Veterinary+Hospital/@23.1354636,72.4379798,17z/data=!4m8!3m7!1s0x395e9d5b3b4b7067:0x2d75aa3ad8b04a7e!8m2!3d23.1354636!4d72.4379798" target="_blank" rel="noopener">Directions</a></div></div>
+      <div class="vcard rv"><iframe src="https://maps.google.com/maps?q=Dr%20Javed%20Veterinary%20Care%20Madina%20Chowk%20Jamalpur%20Ahmedabad&amp;output=embed" title="Clinic location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="vb"><div><h3>Old City Clinic</h3><p>1365 Madina Chowk, Jamalpur, Ahmedabad</p><span class="open">9 AM – 9 PM</span></div><a class="btn btn-r" href="https://www.google.com/maps/place/Dr+Javed+Veterinary+Clinic/@23.0173608,72.5825249,17z/data=!4m8!3m7!1s0x395e85b2d5e5f1c3:0x41ff9f31920a6b5a!8m2!3d23.0173608!4d72.5825249" target="_blank" rel="noopener">Directions</a></div></div>
     </div>
   </section>
 </main>
 
-<footer id="visit">
-  <div class="wrap">
-    <div class="fgrid">
-      <div class="fbrand">
-        <img src="img/logo.png" alt="Dr. Javed's Veterinary Care" width="214" height="188">
-        <p>Equine surgery, wound care and hospital stays for horses in and around Ahmedabad.</p>
-        <div class="cta"><a class="btn btn-w" href="tel:+919924951413">Call now</a><a class="btn btn-r" href="https://ftp.kivihealth.com/iam/javed.khatri.20700" target="_blank" rel="noopener">Book appointment</a></div>
+<footer id="contact">
+  <div class="fbox">
+    <div class="fcta">
+      <div>
+        <h2 class="split rv">Your horse,<br>in <em>expert</em> hands.</h2>
+        <p class="rv">Call for surgery, wounds or a hospital stay. The hospital is open 24 hours.</p>
+        <div class="row rv">
+          <button class="btn btn-w" type="button" data-copy="+91 99249 51413">+91 99249 51413</button>
+          <a class="btn" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);color:#fff" href="https://ftp.kivihealth.com/iam/javed.khatri.20700" target="_blank" rel="noopener">Book appointment</a>
+        </div>
       </div>
-      <div><h4>Visit</h4><ul>
-        <li><a href="https://share.google/zjqUf9vDee8lpDvwE" target="_blank" rel="noopener">Jethalaj Equine Hospital <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" stroke="currentColor" stroke-width="2"/></svg><small>Jethalaj, Gujarat</small></a></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr%20Javed%20Veterinary%20Clinic%20Madina%20Chowk%20Ahmedabad" target="_blank" rel="noopener">Old City / Raikhad Clinic <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M6 14 14 6M7 6h7v7" stroke="currentColor" stroke-width="2"/></svg><small>1365 Madina Chowk, Jamalpur, Ahmedabad</small></a></li>
-      </ul></div>
-      <div><h4>Contact</h4><ul>
-        <li><button type="button" data-copy="+91 99249 51413">+91 99249 51413<small>Tap to copy</small></button></li>
-        <li>Clinic hours<small>9 AM – 9 PM</small></li>
-        <li><a href="https://www.drjaved.in">drjaved.in</a></li>
-      </ul></div>
-      <div><h4>Follow</h4><ul>
-        <li><a href="https://www.youtube.com/channel/UC46yXo0f2n6K0IBaFJigx1w" target="_blank" rel="noopener">YouTube</a></li>
-        <li><a href="https://www.instagram.com/reel/DLx4rojsoZm/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://whatsapp.com/channel/0029Va5mRMZ5fM5SZUAa8732" target="_blank" rel="noopener">WhatsApp channel</a></li>
-        <li><a href="https://www.linkedin.com/in/khatri-javed-84a07b73" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul></div>
+      <a class="badge rv" href="tel:+919924951413" aria-label="Call now">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#circ">Call now • Open 24 hours • Call now • Open 24 hours •</textPath></text></svg>
+        <span class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+      </a>
     </div>
-    <div class="wordmark" aria-hidden="true">Dr. Javed Khatri</div>
-    <div class="fbottom"><span>© <span id="y"></span> Dr. Javed Khatri. Equine vet &amp; surgeon.</span><a href="#top">Back to top ↑</a></div>
+    <div class="marquee" aria-hidden="true"><div class="mt"><span>Equine surgery</span><i>✦</i><span>Wound care</span><i>✦</i><span>Eye care</span><i>✦</i><span>Dental care</span><i>✦</i><span>Acupuncture</span><i>✦</i><span>Hospital stays</span><i>✦</i><span>Equine surgery</span><i>✦</i><span>Wound care</span><i>✦</i><span>Eye care</span><i>✦</i><span>Dental care</span><i>✦</i><span>Acupuncture</span><i>✦</i><span>Hospital stays</span><i>✦</i></div></div>
+    <div class="fbot">
+      <a class="fbrand" href="#top"><img src="img/logo.png" alt="" width="214" height="188"><span>Dr. Javed Khatri<small>Equine vet &amp; surgeon</small></span></a>
+      <nav class="flinks"><a href="https://www.youtube.com/channel/UC46yXo0f2n6K0IBaFJigx1w" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/reel/DLx4rojsoZm/" target="_blank" rel="noopener">Instagram</a><a href="https://whatsapp.com/channel/0029Va5mRMZ5fM5SZUAa8732" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/khatri-javed-84a07b73" target="_blank" rel="noopener">LinkedIn</a></nav>
+      <span class="fcopy">© <span id="y"></span> · <a href="https://www.drjaved.in">drjaved.in</a></span>
+    </div>
   </div>
 </footer>
 
@@ -423,7 +465,7 @@ dlg.addEventListener('close', () => { box.innerHTML = ''; });
 
 
 // split headings into words that rise in
-document.querySelectorAll('h1.split, .h2.rv').forEach(h => {
+document.querySelectorAll('h1.split, .h2.rv, .fcta h2').forEach(h => {
   h.classList.add('split'); let i = 0;
   [...h.childNodes].forEach(n => {
     if (n.nodeType !== 3) return;
