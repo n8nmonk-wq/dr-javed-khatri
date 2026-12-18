@@ -133,6 +133,17 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 /* cases rail */
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut) 8px;scroll-padding-left:var(--gut);scrollbar-width:none;max-width:1600px;margin:clamp(36px,4vw,60px) auto 0}
 .rail::-webkit-scrollbar{display:none}
+.rail{cursor:grab;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.drag *{pointer-events:none}
+.railhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.railhead .h2{text-align:left}
+.arrows{display:flex;gap:10px}
+.arw{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:var(--rust);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,color .25s,opacity .25s}
+.arw:hover{background:var(--rust);color:#fff}
+.arw:disabled{opacity:.35;pointer-events:none}
+.rprog{height:3px;border-radius:3px;background:var(--line);margin-top:22px;overflow:hidden}
+.rprog i{display:block;height:100%;width:30%;border-radius:3px;background:var(--rust);transition:transform .15s linear}
 .clip{flex:0 0 clamp(210px,16vw,270px);scroll-snap-align:start;text-align:left}
 .clip .th{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--cream)}
 .clip img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
@@ -294,6 +305,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .rbento{grid-template-columns:1fr}
   .rscore{position:static}
   .rgrid{columns:1}
+  .arw{width:46px;height:46px}
   .vmap{height:auto;display:flex;flex-direction:column;background:#fff}
   .vmap iframe{position:relative;height:340px}
   .vpanel{position:static;width:auto;border-radius:0;background:#fff;box-shadow:none;padding:8px}
@@ -412,8 +424,9 @@ dialog[open] .box{animation:pop .45s var(--ease)}
 
   <!-- CASES -->
   <section class="sec" id="cases">
-    <h2 class="h2 wrap rv">Real cases</h2>
+    <div class="wrap railhead"><h2 class="h2 rv">Real cases</h2><div class="arrows"><button type="button" class="arw" data-dir="-1" aria-label="Previous clips"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" class="arw" data-dir="1" aria-label="Next clips"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
     <div class="rail" id="rail"></div>
+    <div class="wrap"><div class="rprog"><i id="rbar"></i></div></div>
   </section>
 
   <!-- REVIEWS -->
@@ -550,6 +563,16 @@ document.querySelectorAll('.rv').forEach(el => {
   io.observe(el);
 });
 document.querySelectorAll('.vtab').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('a'))return;document.querySelectorAll('.vtab').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('vframe').src=b.dataset.map.replace(/&amp;/g,'&')}));
+
+(()=>{const r=document.getElementById('rail'),bar=document.getElementById('rbar'),[pv,nx]=document.querySelectorAll('.arw');
+const upd=()=>{const m=r.scrollWidth-r.clientWidth,p=m>0?r.scrollLeft/m:0,w=r.clientWidth/r.scrollWidth;bar.style.width=(w*100)+'%';bar.style.transform=`translateX(${p*(1/w-1)*100}%)`;pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft>m-4};
+r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+document.querySelectorAll('.arw').forEach(b=>b.onclick=()=>r.scrollBy({left:b.dataset.dir*r.clientWidth*.8,behavior:'smooth'}));
+let down=false,x0=0,s0=0,moved=0;
+r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=r.scrollLeft});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){r.classList.add('drag');moved=1}r.scrollLeft=s0-dx});
+addEventListener('pointerup',()=>{if(!down)return;down=false;r.classList.remove('drag')});
+r.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);})();
 </script>
 </body>
 </html>
