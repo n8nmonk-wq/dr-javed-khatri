@@ -88,7 +88,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 /* services */
 .svc{margin-top:clamp(96px,10vw,160px);background:var(--cream);padding:clamp(72px,8vw,128px) 0}
 .word{position:relative;text-align:center;padding:clamp(56px,5vw,80px) 0 0}
-.word .big{font-size:clamp(96px,17vw,300px);font-weight:600;letter-spacing:-.07em;line-height:.9;background:linear-gradient(180deg,#005888 0%,rgba(0,88,136,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .big{font-size:clamp(96px,17vw,300px);font-weight:600;letter-spacing:-.07em;line-height:.9;background:linear-gradient(180deg,#003f63 0%,#005888 50%,#3a9bd0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .chip{position:absolute;padding:9px 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:clamp(12px,1vw,15px);font-weight:600;box-shadow:0 14px 30px -12px rgba(11,34,51,.35);white-space:nowrap;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -8px}}
 .word .sub{margin-top:clamp(14px,1.6vw,26px);font-size:clamp(20px,2vw,32px);color:var(--ink);letter-spacing:-.02em;font-weight:500;position:relative}
