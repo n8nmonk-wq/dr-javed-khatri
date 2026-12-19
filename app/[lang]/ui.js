@@ -1,4 +1,4 @@
-import { href, t, tx, PHONE, TEL, BOOK, SOCIAL, LANGS, LANG_LABEL, LANG_NAME, MAPS } from '@/lib/i18n';
+import { href, t, tx, PHONE, TEL, BOOK, SOCIAL, LANGS, LANG_LABEL, LANG_NAME, MAPS, thumbOf } from '@/lib/i18n';
 
 export const Arrow = ({ s = 16 }) => (
   <svg width={s} height={s} viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.8" /></svg>
@@ -28,13 +28,13 @@ export function Nav({ lang, services }) {
               <div className="mgrid">
                 {services.map((s) => (
                   <a key={s.slug} className="mi" href={L(`/services/${s.slug}`)}>
-                    <span className="mth"><img src={s.img} alt="" loading="lazy" /></span>
+                    <span className="mth"><img src={thumbOf(s)} alt="" loading="lazy" width="52" height="52" /></span>
                     <span><b>{tx(s.title, lang)}</b><small>{tx(s.tag, lang)}</small></span>
                   </a>
                 ))}
               </div>
               <a className="mall" href={L('/services')}>
-                <img src="/img/hero-vet-1600.webp" alt="" loading="lazy" />
+                <img src="/img/stock/t/touch.webp" alt="" loading="lazy" />
                 <span><b>{d.nav.all}</b><small>{d.svc.sub}</small><i><Arrow /></i></span>
               </a>
             </div>
@@ -60,7 +60,7 @@ export function Nav({ lang, services }) {
             <summary>{d.nav.services}<svg width="14" height="14" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m2 3.5 3 3 3-3" stroke="currentColor" strokeWidth="1.4" /></svg></summary>
             <div className="msvc">
               {services.map((s) => (
-                <a key={s.slug} href={L(`/services/${s.slug}`)}><span className="mth"><img src={s.img} alt="" loading="lazy" /></span>{tx(s.title, lang)}</a>
+                <a key={s.slug} href={L(`/services/${s.slug}`)}><span className="mth"><img src={thumbOf(s)} alt="" loading="lazy" width="52" height="52" /></span>{tx(s.title, lang)}</a>
               ))}
               <a className="mallm" href={L('/services')}>{d.nav.all} <Arrow s={14} /></a>
             </div>

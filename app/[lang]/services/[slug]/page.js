@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { href, t, tx, TEL, BOOK } from '@/lib/i18n';
+import { href, t, tx, TEL, BOOK, thumbOf } from '@/lib/i18n';
 import { getService, getServices } from '@/lib/db';
 import { Arrow, Play, PhoneIco } from '../../ui';
 
@@ -92,7 +92,7 @@ export default async function Service({ params }) {
           <div className="orail">
             {others.map((o) => (
               <a key={o.slug} className="ocard" href={L(`/services/${o.slug}`)}>
-                <img src={o.img} alt="" loading="lazy" />
+                <img src={thumbOf(o)} alt="" loading="lazy" />
                 <span><b>{tx(o.title, lang)}</b><i><Arrow s={14} /></i></span>
               </a>
             ))}

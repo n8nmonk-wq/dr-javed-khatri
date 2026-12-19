@@ -1,3 +1,4 @@
+import { isAdmin } from '@/lib/auth';
 import { del } from '@vercel/blob';
 import { ensure, sql, hasDb } from '@/lib/db';
 import { ok, bad, refresh } from '@/lib/api';
@@ -14,6 +15,7 @@ async function guard(params) {
 }
 
 export async function GET(_req, { params }) {
+  if (!(await isAdmin())) return bad('Not signed in', 401);
   const [kind, err] = await guard(params); if (err) return err;
   const q = sql();
   if (kind === 'services') return ok((await q`select * from services order by sort, slug`).map((r) => ({ slug: r.slug, sort: r.sort, visible: r.visible, ...r.data })));
@@ -24,6 +26,7 @@ export async function GET(_req, { params }) {
 }
 
 export async function POST(req, { params }) {
+  if (!(await isAdmin())) return bad('Not signed in', 401);
   const [kind, err] = await guard(params); if (err) return err;
   const b = await req.json().catch(() => null);
   if (!b) return bad('Bad request');
@@ -50,10 +53,10 @@ export async function POST(req, { params }) {
   }
   if (kind === 'gallery') {
     if (!b.url) return bad('Image is required.');
-    if (b.id) await q`update gallery set url = ${b.url}, caption = ${JSON.stringify(b.caption || {})} where id = ${Number(b.id)}`;
+    if (b.id) await q`update gallery set url = ${b.url}, thumb = ${b.thumb || null}, caption = ${JSON.stringify(b.caption || {})} where id = ${Number(b.id)}`;
     else {
       const m = await q`select coalesce(max(sort), -1) + 1 as n from gallery`;
-      await q`insert into gallery (url, caption, sort) values (${b.url}, ${JSON.stringify(b.caption || {})}, ${m[0].n})`;
+      await q`insert into gallery (url, thumb, caption, sort) values (${b.url}, ${b.thumb || null}, ${JSON.stringify(b.caption || {})}, ${m[0].n})`;
     }
     refresh(); return ok();
   }
@@ -71,14 +74,16 @@ export async function POST(req, { params }) {
 }
 
 export async function DELETE(req, { params }) {
+  if (!(await isAdmin())) return bad('Not signed in', 401);
   const [kind, err] = await guard(params); if (err) return err;
   const id = new URL(req.url).searchParams.get('id');
   if (!id) return bad('Missing id');
   const q = sql();
   if (kind === 'services') await q`delete from services where slug = ${id}`;
   if (kind === 'gallery') {
-    const r = await q`delete from gallery where id = ${Number(id)} returning url`;
-    if (isBlob(r[0]?.url)) await del(r[0].url).catch(() => {});
+    const r = await q`delete from gallery where id = ${Number(id)} returning url, thumb`;
+    const urls = [r[0]?.url, r[0]?.thumb].filter(isBlob);
+    if (urls.length) await del(urls).catch(() => {});
   }
   if (kind === 'roles') await q`delete from roles where id = ${Number(id)}`;
   if (kind === 'applications') {

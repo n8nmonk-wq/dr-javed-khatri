@@ -1,7 +1,7 @@
 import { getServices } from '@/lib/db';
 
 const BASE = 'https://dr-javed-khatri.monkmediaone.tech';
-export const revalidate = 3600;
+export const revalidate = false;
 
 export default async function sitemap() {
   const services = await getServices();

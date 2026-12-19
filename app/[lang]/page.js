@@ -1,4 +1,4 @@
-import { href, t, tx, PHONE, BOOK, MAPS } from '@/lib/i18n';
+import { href, t, tx, PHONE, BOOK, MAPS, thumbOf } from '@/lib/i18n';
 import { getServices } from '@/lib/db';
 import { REVIEWS, GoogleG } from './reviews';
 import { Arrow, Play, PhoneIco, Lines, Visit } from './ui';
@@ -84,7 +84,7 @@ export default async function Home({ params }) {
             {services.map((s) => (
               <a key={s.slug} className="it rv" href={L(`/services/${s.slug}`)}>
                 <div><h3>{tx(s.title, lang)}</h3><p>{tx(s.line, lang)}</p></div>
-                <span className="thumb"><img src={s.img} alt="" loading="lazy" /></span>
+                <span className="thumb"><img src={thumbOf(s)} alt="" loading="lazy" /></span>
                 <span className="more">{d.svc.view}</span>
               </a>
             ))}

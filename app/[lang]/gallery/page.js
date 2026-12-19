@@ -1,4 +1,4 @@
-import { t, tx } from '@/lib/i18n';
+import { t, tx, thumbOf } from '@/lib/i18n';
 import { getGallery } from '@/lib/db';
 import { PageHead } from '../ui';
 
@@ -19,7 +19,7 @@ export default async function Gallery({ params }) {
           <div className="masonry">
             {items.map((g) => (
               <button key={g.id} className="gi rv" type="button" data-full={g.url} data-cap={tx(g.caption, lang)}>
-                <img src={g.url} alt={tx(g.caption, lang)} loading="lazy" />
+                <img src={thumbOf(g)} alt={tx(g.caption, lang)} loading="lazy" />
                 {tx(g.caption, lang) && <span>{tx(g.caption, lang)}</span>}
               </button>
             ))}

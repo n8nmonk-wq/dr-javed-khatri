@@ -7,11 +7,11 @@ import { Nav, Footer, VideoDialog } from './ui';
 import '../site.css';
 import '../pages.css';
 
-const manrope = Manrope({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--f-lat', display: 'swap' });
-const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400', '500', '600', '700'], variable: '--f-deva', display: 'swap' });
-const guj = Noto_Sans_Gujarati({ subsets: ['gujarati'], weight: ['400', '500', '600', '700'], variable: '--f-guj', display: 'swap' });
+const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--f-lat', display: 'swap' });
+const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400', '500', '600'], variable: '--f-deva', display: 'swap' });
+const guj = Noto_Sans_Gujarati({ subsets: ['gujarati'], weight: ['400', '500', '600'], variable: '--f-guj', display: 'swap' });
 
-export const revalidate = 300;
+export const revalidate = false; // static; admin saves trigger a rebuild of affected pages
 export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 
