@@ -58,8 +58,8 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .hero .col.r{width:clamp(320px,24vw,400px);text-align:left;align-items:stretch}
 .hero .col.r{justify-content:flex-end}
 .hero .hbg{position:absolute;inset:0;z-index:-2}
-.hero .hbg img{width:100%;height:100%;object-fit:cover;object-position:88% 30%;animation:hzoom 14s var(--ease) both}
-@keyframes hzoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .hbg img{width:100%;height:100%;object-fit:cover;object-position:88% 30%;animation:hfade 1.2s var(--ease) both}
+@keyframes hfade{from{opacity:0}to{opacity:1}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(3,28,44,.88) 0%,rgba(3,28,44,.6) 32%,rgba(3,28,44,0) 58%),linear-gradient(0deg,rgba(3,28,44,.85) 0%,rgba(3,28,44,0) 38%),linear-gradient(180deg,rgba(3,28,44,.45) 0%,rgba(3,28,44,0) 22%)}
 .hero .info{position:absolute;top:0;right:clamp(20px,3.3vw,64px);height:44px;display:flex;align-items:center;gap:28px;font-size:14px;font-weight:600;z-index:3}
 .hero .info span,.hero .info button{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:14px}
@@ -160,6 +160,24 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.0
 .clip .pl{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--rust);display:grid;place-items:center}
 .clip b{display:block;margin-top:12px;color:var(--ink);font-weight:600;font-size:15px}
 
+/* journey */
+.jgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);margin-top:clamp(36px,4vw,60px);align-items:start}
+.jcard{position:sticky;top:120px;aspect-ratio:4/4.6;border-radius:clamp(24px,2.6vw,40px);overflow:hidden;isolation:isolate;background:radial-gradient(70% 60% at 50% 35%,#4fa6d6 0%,#1d7bb0 45%,#003f63 100%)}
+.jcard img{position:absolute;left:50%;bottom:0;width:100%;height:auto;max-width:none;translate:-50% 0;z-index:-1}
+.jcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,28,44,.75) 0%,rgba(3,28,44,0) 34%)}
+.jname{position:absolute;left:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff}
+.jname b{display:block;font-size:clamp(20px,1.6vw,26px);font-weight:600;letter-spacing:-.02em}
+.jname span{font-size:14px;opacity:.85}
+.tl{list-style:none;position:relative;padding:0;margin:0}
+.tl::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:11px;top:14px;width:2px;height:var(--prog,0%);max-height:calc(100% - 28px);background:var(--rust);transition:height .2s linear}
+.tl li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:clamp(18px,2vw,32px);padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .dot{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--line);margin-top:4px;transition:box-shadow .4s,background .4s}
+.tl li.lit .dot{background:var(--rust);box-shadow:0 0 0 6px rgba(0,88,136,.14)}
+.tl small{font-size:13px;font-weight:700;color:var(--rust);letter-spacing:.01em}
+.tl h3{font-size:clamp(26px,2.4vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.1;margin-top:4px}
+.tl p{font-size:15px;margin-top:6px}
 /* reviews */
 .rbento{display:grid;grid-template-columns:minmax(280px,.8fr) 2fr;gap:clamp(12px,1.4vw,22px);margin-top:clamp(32px,3.5vw,56px);align-items:start}
 .rscore{position:sticky;top:120px;padding:clamp(28px,2.6vw,40px);border-radius:32px;color:#fff;background:radial-gradient(80% 70% at 20% 0%,#2a8fc4,#005888 60%,#0b2233);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
@@ -266,7 +284,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .hero .info{display:none}
   .nav{top:12px}
   .nav .bar{height:72px}
-  .hero .hbg img{object-position:79% 30%}
+  .hero .hbg img{object-position:50% 20%}
   .hero::before{background:linear-gradient(0deg,rgba(3,28,44,.95) 0%,rgba(3,28,44,.7) 34%,rgba(3,28,44,0) 60%),linear-gradient(180deg,rgba(3,28,44,.4) 0%,rgba(3,28,44,0) 20%)}
   .hero::after{display:none;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,30,46,0) 46%,rgba(7,30,46,.7) 62%,#071a26 80%)}
   .hero .giant{display:none}
@@ -290,8 +308,10 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   .it .thumb{display:none}
   .word .chip{display:none}
   .word{padding-top:0}
-  .rbento{grid-template-columns:1fr}
+ .rbento{grid-template-columns:1fr}
   .rscore{position:static}
+  .jgrid{grid-template-columns:1fr}
+  .jcard{position:relative;top:0;max-width:520px;width:100%;margin:0 auto}
   .fcta{grid-template-columns:1fr}
   .badge{width:150px}
   .fbot{flex-direction:column;align-items:flex-start}
@@ -355,7 +375,7 @@ dialog[open] .box{animation:pop .45s var(--ease)}
   <!-- HERO -->
   <section class="hero">
     <div class="info"><button type="button" data-copy="+91 99249 51413"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 99249 51413</button><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Clinic: 9 AM – 9 PM</span></div>
-        <picture class="hbg"><source media="(max-width:700px)" srcset="img/hero-vet-m.webp"><img src="img/hero-vet.webp" alt="An equine vet examining a bay horse in a stable" width="1672" height="941" fetchpriority="high"></picture>
+        <picture class="hbg"><source media="(max-width:700px)" srcset="img/hero-vet-m.webp" width="941" height="1672"><img src="img/hero-vet.webp" srcset="img/hero-vet-1600.webp 1600w, img/hero-vet.webp 2400w" sizes="100vw" alt="An equine vet examining a bay horse in a stable" width="2400" height="1351" fetchpriority="high"></picture>
     <div class="col l">
       <h1 class="split">Where<br>Horses Heal<br>Better</h1>
       <a class="circle up" style="animation-delay:.6s" href="https://ftp.kivihealth.com/iam/javed.khatri.20700" target="_blank" rel="noopener">Book a Visit</a>
@@ -409,12 +429,17 @@ dialog[open] .box{animation:pop .45s var(--ease)}
       <button class="big-card rv" data-v="syV1fiW_9Lg" data-wide><img src="img/stables-night.jpg" alt="The hospital's stables lit at night" loading="lazy" style="object-position:30% 50%"><div class="glass"><div><span class="pill">Jethalaj Equine Hospital</span><h3>Indoor stables for treatment and recovery</h3></div><span class="lk">Watch tour <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
       <button class="big-card rv" data-v="ZiApPQYkJt0" data-wide><img src="img/paddock.jpg" alt="Horses resting in the hospital paddock" loading="lazy" style="object-position:40% 60%"><div class="glass"><div><span class="pill">Open ground</span><h3>Space to rest and recover</h3></div><span class="lk">Watch tour <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg></span></div></button>
     </div>
-    <div class="creds rv" id="acupuncture">
-      <div><b>M.V.Sc</b><span>Surgery, Anand</span></div>
-      <div><b>Vet degree</b><span>Anand</span></div>
-      <div><b>PGCVH</b><span>Kerala</span></div>
-      <div><b>Acupuncture</b><span>Equine trained</span></div>
-      <div><b>Since 2008</b><span>Equine practice</span></div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="wrap sec" id="journey">
+    <h2 class="h2 rv">Training and<br>journey</h2>
+    <div class="jgrid">
+      <div class="jcard rv">
+        <img src="img/portrait-cut.webp" alt="Dr. Javed Khatri" width="1100" height="1003" loading="lazy">
+        <div class="jname"><b>Dr. Javed Khatri</b><span>Equine vet &amp; surgeon · Ahmedabad</span></div>
+      </div>
+      <ol class="tl" id="acupuncture"><li class="rv"><span class="dot"></span><div><small>Anand</small><h3>Vet degree</h3><p>Veterinary science degree</p></div></li><li class="rv"><span class="dot"></span><div><small>Anand</small><h3>M.V.Sc Surgery</h3><p>Master’s in veterinary surgery</p></div></li><li class="rv"><span class="dot"></span><div><small>Kerala</small><h3>PGCVH</h3><p>Post-graduate certificate</p></div></li><li class="rv"><span class="dot"></span><div><small>Since 2008</small><h3>Equine practice</h3><p>Horses only, from day one</p></div></li><li class="rv"><span class="dot"></span><div><small>Trained</small><h3>Equine acupuncture</h3><p>Alongside treatment and recovery</p></div></li><li class="rv"><span class="dot"></span><div><small>Jethalaj, Ahmedabad</small><h3>Own equine hospital</h3><p>Indoor stables and open ground</p></div></li></ol>
     </div>
   </section>
 
@@ -581,6 +606,10 @@ r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true
 addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){r.classList.add('drag');moved=1}r.scrollLeft=s0-dx});
 addEventListener('pointerup',()=>{if(!down)return;down=false;r.classList.remove('drag')});
 r.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);})();
+
+(()=>{const tl=document.querySelector('.tl');if(!tl)return;const items=[...tl.children];
+const f=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6;const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));tl.style.setProperty('--prog',(p*100)+'%');items.forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top+20<mid))};
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 </script>
 </body>
 </html>
